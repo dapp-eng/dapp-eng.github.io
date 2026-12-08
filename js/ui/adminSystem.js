@@ -1,4 +1,4 @@
-import { savePortfolioState, resetPortfolioState } from '../data/defaultState.js';
+import { savePortfolioState, resetPortfolioState } from '../data/defaultState.js?v=17';
 
 const PASSCODE_SHA256 = '3fb0d6f69044fc3507a59e868fc60ce07124c55c0179646ebc26122167603fd8';
 
@@ -56,6 +56,10 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
 
   let activeTab = 'projects';
   let addDrawerOpen = false;
+  let fbPendingList = [];
+  let fbApprovedList = [];
+  let fbModLoading = false;
+  let fbModError = '';
   let keyBuffer = '';
   let dotClicks = 0;
   let dotTimer = null;
@@ -97,7 +101,49 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
     activeTab = tab;
     addDrawerOpen = false;
     adminModal?.classList.add('open');
-    renderBody(focusId);
+    if (tab === 'testimonials') {
+      loadFirebaseModeration();
+    } else {
+      renderBody(focusId);
+    }
+  }
+
+  async function loadFirebaseModeration() {
+    const state = getState();
+    const base = state?.profile?.firebaseBase || '';
+    fbModLoading = true;
+    fbModError = '';
+    renderBody();
+    try {
+      const [pendRes, appRes] = await Promise.all([
+        fetch(`${base}/testimonials/pending.json`),
+        fetch(`${base}/testimonials/approved.json`)
+      ]);
+      if (!pendRes.ok || !appRes.ok) {
+        throw new Error(`HTTP ${pendRes.status} / ${appRes.status}`);
+      }
+      const pendData = await pendRes.json();
+      const appData = await appRes.json();
+      fbPendingList =
+        pendData && typeof pendData === 'object'
+          ? Object.entries(pendData)
+              .filter(([, v]) => v && v.name && v.text)
+              .map(([key, v]) => ({ fbKey: key, ...v }))
+          : [];
+      fbApprovedList =
+        appData && typeof appData === 'object'
+          ? Object.entries(appData)
+              .filter(([, v]) => v && v.name && v.text)
+              .map(([key, v]) => ({ fbKey: key, ...v }))
+          : [];
+    } catch (err) {
+      fbModError = `Unable to reach Firebase moderation queue (${err?.message || 'network or rules error'}).`;
+      fbPendingList = [];
+      fbApprovedList = [];
+    } finally {
+      fbModLoading = false;
+      if (activeTab === 'testimonials') renderBody();
+    }
   }
 
   function closePanel() {
@@ -243,7 +289,8 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
 
   function renderBody(focusId = null) {
     const state = getState();
-    const tabs = ['projects', 'clips', 'experiences', 'achievements', 'certifications', 'profile'];
+    const tabs = ['projects', 'clips', 'experiences', 'achievements', 'certifications', 'testimonials', 'profile'];
+    const hasAddDrawer = activeTab !== 'profile' && activeTab !== 'testimonials';
 
     const topBar = `
       <div class="admin-toolbar-wrap">
@@ -257,7 +304,7 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
               .join('')}
           </div>
           ${
-            activeTab !== 'profile'
+            hasAddDrawer
               ? `<button class="btn btn-primary btn-sm" id="adm-toggle-add" type="button"><i class="fa-solid fa-plus"></i> Add ${activeTab.slice(0, -1).toUpperCase()}</button>`
               : ''
           }
@@ -274,9 +321,8 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
       </div>
     `;
 
-    const addDrawer =
-      activeTab !== 'profile'
-        ? `
+    const addDrawer = hasAddDrawer
+      ? `
       <div class="admin-add-card ${addDrawerOpen ? 'open' : ''}" id="admin-add-card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <strong style="font-size:15px;">Create New ${activeTab.slice(0, -1).toUpperCase()}</strong>
@@ -288,10 +334,88 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
         </div>
       </div>
     `
-        : '';
+      : '';
 
     let inner = '';
-    if (activeTab === 'profile') {
+    if (activeTab === 'testimonials') {
+      const pendingHtml = fbPendingList.length
+        ? fbPendingList
+            .map(
+              (item) => `
+          <div class="admin-item-row" style="border-color:rgba(245,158,11,0.38);">
+            <div class="admin-item-head">
+              <div>
+                <strong style="font-size:15px;">${escAttr(item.name)}</strong>
+                <div class="mono" style="font-size:11px;color:var(--text-secondary);margin-top:3px;">${escAttr(item.role || 'Collaborator')} · PENDING</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm adm-fb-approve" data-fb-key="${escAttr(item.fbKey)}" type="button"><i class="fa-solid fa-check"></i> Approve</button>
+                <button class="btn btn-dark btn-sm adm-fb-reject" data-fb-key="${escAttr(item.fbKey)}" type="button" style="border-color:rgba(220,38,38,0.45);color:#fca5a5;"><i class="fa-solid fa-xmark"></i> Reject</button>
+              </div>
+            </div>
+            <p style="font-size:14px;line-height:1.55;margin-top:6px;">"${escAttr(item.text)}"</p>
+          </div>
+        `
+            )
+            .join('')
+        : `<div class="admin-item-row"><span class="mono" style="font-size:12px;color:var(--text-secondary);">No pending sticky notes awaiting moderation.</span></div>`;
+
+      const approvedHtml = fbApprovedList.length
+        ? fbApprovedList
+            .map(
+              (item) => `
+          <div class="admin-item-row">
+            <div class="admin-item-head">
+              <div>
+                <strong style="font-size:14.5px;">${escAttr(item.name)}</strong>
+                <div class="mono" style="font-size:11px;color:var(--accent-emerald);margin-top:3px;">${escAttr(item.role || 'Collaborator')} · APPROVED ON FIREBASE</div>
+              </div>
+              <button class="btn btn-dark btn-sm adm-fb-del-approved" data-fb-key="${escAttr(item.fbKey)}" type="button" style="border-color:rgba(220,38,38,0.45);color:#fca5a5;"><i class="fa-solid fa-trash"></i> Remove</button>
+            </div>
+            <p style="font-size:13.5px;line-height:1.5;margin-top:4px;color:var(--text-secondary);">"${escAttr(item.text)}"</p>
+          </div>
+        `
+            )
+            .join('')
+        : `<div class="admin-item-row"><span class="mono" style="font-size:12px;color:var(--text-secondary);">No remotely approved notes on Firebase yet.</span></div>`;
+
+      const localHtml = (state.testimonials || [])
+        .map(
+          (item, idx) => `
+          <div class="admin-item-row">
+            <div class="admin-item-head">
+              <div style="flex:1;min-width:200px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <input class="form-control adm-testi-name" data-idx="${idx}" value="${escAttr(item.name)}" placeholder="Name">
+                <input class="form-control adm-testi-role" data-idx="${idx}" value="${escAttr(item.role)}" placeholder="Role">
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm adm-testi-save" data-idx="${idx}" type="button">Save</button>
+                <button class="btn btn-dark btn-sm adm-testi-del" data-idx="${idx}" type="button" style="border-color:rgba(220,38,38,0.45);color:#fca5a5;"><i class="fa-solid fa-trash"></i> Delete</button>
+              </div>
+            </div>
+            <textarea class="form-control adm-testi-text" data-idx="${idx}" rows="2">${escAttr(item.text)}</textarea>
+          </div>
+        `
+        )
+        .join('');
+
+      inner = `
+        <div class="admin-item-row" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <strong style="font-size:15px;">Firebase Sticky Notes Moderation</strong>
+            <div class="mono" style="font-size:11px;color:var(--text-secondary);margin-top:3px;">Pending Queue (${fbPendingList.length}) · Firebase Approved (${fbApprovedList.length}) · Board Total (${(state.testimonials || []).length})</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="adm-fb-refresh" type="button"><i class="fa-solid fa-arrows-rotate"></i> ${fbModLoading ? 'Syncing...' : 'Refresh Queue'}</button>
+        </div>
+        ${fbModError ? `<div class="admin-item-row" style="border-color:rgba(220,38,38,0.45);color:#dc2626;font-size:13px;">${escAttr(fbModError)}</div>` : ''}
+        <div class="mono" style="font-size:11px;color:var(--accent-amber);margin:4px 0 8px;">PENDING MODERATION QUEUE</div>
+        ${fbModLoading ? '<div class="admin-item-row"><span class="mono" style="font-size:12px;">Loading Firebase queue...</span></div>' : pendingHtml}
+        <div class="mono" style="font-size:11px;color:var(--accent-emerald);margin:14px 0 8px;">PUBLISHED VIA FIREBASE</div>
+        ${approvedHtml}
+        <div class="mono" style="font-size:11px;color:var(--text-secondary);margin:14px 0 8px;">CURRENT BOARD NOTES (LOCAL STATE)</div>
+        ${localHtml}
+      `;
+    } else if (activeTab === 'profile') {
       const p = state.profile;
       inner = `
         <div class="admin-item-row">
@@ -608,6 +732,138 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
     if (focusId) {
       document.getElementById(`adm-row-${focusId}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
+
+    document.getElementById('adm-fb-refresh')?.addEventListener('click', () => loadFirebaseModeration());
+
+    adminBody.querySelectorAll('.adm-fb-approve').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const key = btn.dataset.fbKey;
+        const item = fbPendingList.find((x) => x.fbKey === key);
+        if (!item) return;
+        const next = getState();
+        const base = next?.profile?.firebaseBase || '';
+        const cleanPayload = {
+          name: item.name,
+          role: item.role || 'Collaborator',
+          text: item.text,
+          createdAt: item.createdAt || new Date().toISOString()
+        };
+        try {
+          const postRes = await fetch(`${base}/testimonials/approved.json`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(cleanPayload)
+          });
+          if (!postRes.ok) throw new Error(`Approve failed (${postRes.status})`);
+          const delRes = await fetch(`${base}/testimonials/pending/${encodeURIComponent(key)}.json`, {
+            method: 'DELETE'
+          });
+          if (!delRes.ok) throw new Error(`Cleanup pending failed (${delRes.status})`);
+
+          const exists = (next.testimonials || []).some(
+            (t) => String(t.name || '').toLowerCase() === item.name.toLowerCase() && t.text === item.text
+          );
+          if (!exists) {
+            next.testimonials = [
+              ...(next.testimonials || []),
+              {
+                name: cleanPayload.name,
+                role: cleanPayload.role,
+                text: cleanPayload.text,
+                initials: cleanPayload.name.slice(0, 2).toUpperCase()
+              }
+            ];
+            savePortfolioState(next);
+            setState(next);
+            onRerender();
+          }
+          if (showToast) showToast(`Approved note from ${cleanPayload.name}.`);
+          await loadFirebaseModeration();
+        } catch (err) {
+          if (showToast) showToast(err?.message || 'Firebase approve failed.');
+        }
+      });
+    });
+
+    adminBody.querySelectorAll('.adm-fb-reject').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const key = btn.dataset.fbKey;
+        const next = getState();
+        const base = next?.profile?.firebaseBase || '';
+        try {
+          const delRes = await fetch(`${base}/testimonials/pending/${encodeURIComponent(key)}.json`, {
+            method: 'DELETE'
+          });
+          if (!delRes.ok) throw new Error(`Delete failed (${delRes.status})`);
+          if (showToast) showToast('Pending note rejected and removed.');
+          await loadFirebaseModeration();
+        } catch (err) {
+          if (showToast) showToast(err?.message || 'Firebase delete failed.');
+        }
+      });
+    });
+
+    adminBody.querySelectorAll('.adm-fb-del-approved').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const key = btn.dataset.fbKey;
+        const item = fbApprovedList.find((x) => x.fbKey === key);
+        const next = getState();
+        const base = next?.profile?.firebaseBase || '';
+        try {
+          const delRes = await fetch(`${base}/testimonials/approved/${encodeURIComponent(key)}.json`, {
+            method: 'DELETE'
+          });
+          if (!delRes.ok) throw new Error(`Delete failed (${delRes.status})`);
+          if (item) {
+            next.testimonials = (next.testimonials || []).filter(
+              (t) => !(String(t.name || '').toLowerCase() === String(item.name || '').toLowerCase() && t.text === item.text)
+            );
+            savePortfolioState(next);
+            setState(next);
+            onRerender();
+          }
+          if (showToast) showToast('Removed approved note from Firebase.');
+          await loadFirebaseModeration();
+        } catch (err) {
+          if (showToast) showToast(err?.message || 'Firebase delete failed.');
+        }
+      });
+    });
+
+    adminBody.querySelectorAll('.adm-testi-save').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.idx);
+        const next = getState();
+        const nameVal = adminBody.querySelector(`.adm-testi-name[data-idx="${idx}"]`)?.value.trim();
+        const roleVal = adminBody.querySelector(`.adm-testi-role[data-idx="${idx}"]`)?.value.trim();
+        const textVal = adminBody.querySelector(`.adm-testi-text[data-idx="${idx}"]`)?.value.trim();
+        if (!nameVal || !textVal) return;
+        next.testimonials[idx] = {
+          ...next.testimonials[idx],
+          name: nameVal,
+          role: roleVal || 'Collaborator',
+          text: textVal,
+          initials: nameVal.slice(0, 2).toUpperCase()
+        };
+        savePortfolioState(next);
+        setState(next);
+        onRerender();
+        if (showToast) showToast('Sticky note updated.');
+      });
+    });
+
+    adminBody.querySelectorAll('.adm-testi-del').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.idx);
+        const next = getState();
+        next.testimonials.splice(idx, 1);
+        savePortfolioState(next);
+        setState(next);
+        onRerender();
+        renderBody();
+        if (showToast) showToast('Sticky note deleted from local board.');
+      });
+    });
   }
 
   window.addEventListener('keydown', (e) => {

@@ -8,7 +8,7 @@ import { initKnowledgeGraph } from './systems/knowledgeGraph.js';
 import { loadGitHubOtherProjects, renderGitHubReposList } from './systems/githubLoader.js?v=19';
 import { initMiniGamesHub } from './games/miniGames.js?v=6';
 import { initMotionAndScroll } from './animations/motionController.js?v=18';
-import { initSecretAdmin } from './ui/adminSystem.js?v=4';
+import { initSecretAdmin } from './ui/adminSystem.js?v=20';
 import { initExpMilestoneScene, initSlateCursorAndParticles } from './three/effectsScene.js?v=19';
 import {
   renderStaticTranslations,
@@ -22,7 +22,7 @@ import {
   renderTestimonials,
   renderContactSection,
   createMediaModalController
-} from './ui/renderers.js?v=17';
+} from './ui/renderers.js?v=20';
 
 let state = loadPortfolioState();
 const currentLang = 'en';

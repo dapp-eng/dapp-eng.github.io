@@ -847,11 +847,12 @@ export function renderTestimonials(state, setState, saveStateFn, showToast) {
       };
 
       try {
-        await fetch(`${state.profile.firebaseBase}/testimonials/pending.json`, {
+        const res = await fetch(`${state.profile.firebaseBase}/testimonials/pending.json`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
+        if (!res.ok) throw new Error('firebase_write_failed');
       } catch {
         const next = { ...state };
         next.testimonials = [...next.testimonials, { ...payload, initials: name.slice(0, 2).toUpperCase() }];
