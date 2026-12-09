@@ -1484,7 +1484,7 @@ export const CV_DATA = {
       ],
       "liveUrl": "http://rpubs.com/illomillo/SEMTAMDataset",
       "githubUrl": "",
-      "docImage": "",
+      "docImage": "assets/uploads/eaa50f0abc0666dd.png",
       "infographicUrl": "",
       "pptUrl": "",
       "reportUrl": "",
@@ -2697,5 +2697,5 @@ export const CV_DATA = {
   ],
   "ui": {},
   "pageText": {},
-  "publishedAt": 1796807738288
+  "publishedAt": 1796807972718
 };
