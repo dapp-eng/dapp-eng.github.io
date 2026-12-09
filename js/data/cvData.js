@@ -2513,24 +2513,6 @@ export const CV_DATA = {
       "docImage": "assets/uploads/a143d510e90cfef3.png"
     },
     {
-      "id": "ach_unair",
-      "title": "1st Place Kaggle Competition, Campus Data Week",
-      "issuer": "Universitas Airlangga",
-      "year": "2026",
-      "animType": "ml",
-      "desc": "Ranked first in seismic magnitude prediction (0.1837) and compiler classification (0.613).",
-      "docImage": "assets/uploads/cec61a8bb43ecf4f.png"
-    },
-    {
-      "id": "ach_blu",
-      "title": "Top 7 Finalist, MarkUp Mini Case x blu by BCA Digital",
-      "issuer": "BCA Digital",
-      "year": "2026",
-      "animType": "bi",
-      "desc": "Proposed bluRadar community activation cutting projected cost per active user by 53%.",
-      "docImage": ""
-    },
-    {
       "id": "ach_intern",
       "title": "Best Intern, 1st Overall & Best in CRM Division",
       "issuer": "Jalan Langit Foundation",
@@ -2549,6 +2531,15 @@ export const CV_DATA = {
       "docImage": "assets/uploads/1352b0ee2dcabf11.png"
     },
     {
+      "id": "ach_unair",
+      "title": "1st Place Kaggle Competition, Campus Data Week",
+      "issuer": "Universitas Airlangga",
+      "year": "2026",
+      "animType": "ml",
+      "desc": "Ranked first in seismic magnitude prediction (0.1837) and compiler classification (0.613).",
+      "docImage": "assets/uploads/cec61a8bb43ecf4f.png"
+    },
+    {
       "id": "ach_cssmora",
       "title": "2nd Place, CSSMORA ITS National Scientific Essay",
       "issuer": "Institut Teknologi Sepuluh Nopember",
@@ -2556,6 +2547,15 @@ export const CV_DATA = {
       "animType": "ml",
       "desc": "Second nationally among 120 submissions for RADENSA dengue forecasting.",
       "docImage": "assets/uploads/a8587fc9278cd963.png"
+    },
+    {
+      "id": "ach_blu",
+      "title": "Top 7 Finalist, MarkUp Mini Case x blu by BCA Digital",
+      "issuer": "BCA Digital",
+      "year": "2026",
+      "animType": "bi",
+      "desc": "Proposed bluRadar community activation cutting projected cost per active user by 53%.",
+      "docImage": ""
     },
     {
       "id": "ach_semar",
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796818333129
+  "publishedAt": 1796818377067
 };
