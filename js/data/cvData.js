@@ -2598,7 +2598,7 @@ export const CV_DATA = {
       "title": "Fundamentals of Artificial Intelligence",
       "issuer": "Dicoding Indonesia",
       "animType": "graph",
-      "docImage": ""
+      "docImage": "assets/uploads/2353be912ddd3a53.png"
     },
     {
       "id": "cert_fin",
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796814683558
+  "publishedAt": 1796814717837
 };
