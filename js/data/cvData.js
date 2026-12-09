@@ -191,7 +191,7 @@ export const CV_DATA = {
         "Cloud Essentials"
       ],
       "logo": "assets/logos/aws.svg",
-      "url": "https://aws.amazon.com/",
+      "url": "https://www.linkedin.com/in/daffaahmadpangreksa",
       "wide": false
     },
     {
@@ -2697,5 +2697,5 @@ export const CV_DATA = {
   ],
   "ui": {},
   "pageText": {},
-  "publishedAt": 1796812398282
+  "publishedAt": 1796812417385
 };
