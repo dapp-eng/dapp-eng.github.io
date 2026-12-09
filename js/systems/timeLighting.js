@@ -10,6 +10,7 @@ export function detectLocalTimeTheme(date = new Date()) {
 
 export function initTimeLighting(onThemeChange) {
   let manualBrightness = null;
+  let manualTheme = null;
   let currentTheme = detectLocalTimeTheme(new Date());
 
   function getResolvedBrightness(theme = currentTheme) {
@@ -18,7 +19,9 @@ export function initTimeLighting(onThemeChange) {
   }
 
   function applyCurrentTheme() {
-    currentTheme = detectLocalTimeTheme(new Date());
+    currentTheme = manualTheme || detectLocalTimeTheme(new Date());
+    document.documentElement.toggleAttribute('data-time-manual', Boolean(manualTheme));
+    document.documentElement.toggleAttribute('data-time-auto', !manualTheme && !manualBrightness);
     const brightness = getResolvedBrightness(currentTheme);
     document.documentElement.setAttribute('data-time-theme', currentTheme);
     document.documentElement.setAttribute('data-brightness', brightness);
@@ -38,6 +41,18 @@ export function initTimeLighting(onThemeChange) {
     return setBrightness(active === 'dark' ? 'light' : 'dark');
   }
 
+  function setTheme(theme) {
+    manualTheme = theme;
+    manualBrightness = null;
+    applyCurrentTheme();
+  }
+
+  function resetAuto() {
+    manualTheme = null;
+    manualBrightness = null;
+    applyCurrentTheme();
+  }
+
   applyCurrentTheme();
   const intervalId = setInterval(applyCurrentTheme, 30000);
 
@@ -45,6 +60,8 @@ export function initTimeLighting(onThemeChange) {
     refresh: applyCurrentTheme,
     toggleBrightness,
     setBrightness,
+    setTheme,
+    resetAuto,
     getState: () => ({
       timeTheme: currentTheme,
       brightness: getResolvedBrightness(currentTheme)

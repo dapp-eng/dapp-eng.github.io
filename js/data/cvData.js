@@ -15,11 +15,13 @@ export const CV_DATA = {
     phoneHref: "tel:+6289687008503",
     whatsappHref: "https://wa.me/6289687008503",
     linkedin: "https://www.linkedin.com/in/daffaahmadpangreksa",
+    instagram: "https://www.instagram.com/dffaa.ap/",
+    instagramHandle: "@dffaa.ap",
     github: "https://github.com/dapp-eng",
     githubUser: "dapp-eng",
     portfolioUrl: "https://dapp-eng.github.io/",
-    photo: "assets/images/profile.png",
-    photoAlt: "assets/images/profile2.png",
+    photo: "assets/images/profile.webp",
+    photoAlt: "assets/images/profile2.webp",
     formspreeId: "mzdajwaw",
     firebaseBase: "https://dapp-project-id-default-rtdb.asia-southeast1.firebasedatabase.app",
     summaryEn:
@@ -110,7 +112,7 @@ export const CV_DATA = {
       name: "Universitas Negeri Surabaya",
       role: "B.Sc. Data Science (GPA 3.94) & Teaching Assistant across 4 courses",
       tags: ["4 Courses TA"],
-      logo: "assets/logos/unesa.png",
+      logo: "assets/logos/unesa.webp",
       url: "https://www.unesa.ac.id/",
       wide: false
     },
@@ -126,7 +128,7 @@ export const CV_DATA = {
       name: "Jalan Langit Foundation",
       role: "#1 Best Intern Overall & Best CRM Division (Score 98.34/100)",
       tags: ["CRM Analytics"],
-      logo: "assets/logos/jalan-langit.png",
+      logo: "assets/logos/jalan-langit.webp",
       url: "https://www.linkedin.com/in/daffaahmadpangreksa",
       wide: false
     },
@@ -159,7 +161,7 @@ export const CV_DATA = {
       name: "SF Group",
       role: "Product Research Intern · Evaluated 60+ market products",
       tags: ["Product Research"],
-      logo: "assets/logos/sf-group.png",
+      logo: "assets/logos/sf-group.webp",
       url: "https://www.linkedin.com/in/daffaahmadpangreksa",
       wide: false
     },
@@ -167,7 +169,7 @@ export const CV_DATA = {
       name: "HIMASADA UNESA",
       role: "ACTION 2025 Event Staff & Scientific Academic Department Staff",
       tags: ["Student Association", "FMIPA UNESA"],
-      logo: "assets/logos/himasada.png",
+      logo: "assets/logos/himasada.webp",
       url: "https://www.linkedin.com/in/daffaahmadpangreksa",
       wide: true
     }
@@ -256,7 +258,7 @@ export const CV_DATA = {
         { val: "88.6%", label: "STOCKOUT REDUCTION", sub: "5,474 reactive down to 624" },
         { val: "920", label: "FUEL STATIONS", sub: "across 7 East Java terminals" },
         { val: "782,500", label: "KM SAVED / YEAR", sub: "emergency tanker distance cut" },
-        { val: "Top 20", label: "SILVER MEDAL IKMS", sub: "from 600+ teams nationwide" }
+        { val: "Silver", label: "MEDAL · IKMS 2026", sub: "Indonesia Knowledge Management Summit" }
       ],
       liveUrl: "",
       githubUrl: "https://github.com/Rizki0907/MUARA",
@@ -864,7 +866,7 @@ export const CV_DATA = {
       id: "clip_ikms",
       year: "'26",
       title: "Silver Medal · IKMS 2026",
-      subtitle: "MUARA fuel stockout forecasting & tanker routing selected among top 20 finalists from 600+ teams.",
+      subtitle: "MUARA fuel stockout forecasting & tanker routing awarded a Silver Medal.",
       animType: "award",
       docImage: ""
     },
@@ -909,6 +911,40 @@ export const CV_DATA = {
       docImage: ""
     }
   ],
+  bts: [
+    {
+      id: "bts_ikms",
+      year: "'26",
+      title: "Silver Medal · IKMS 2026",
+      subtitle: "MUARA fuel stockout forecasting & tanker routing awarded a Silver Medal.",
+      animType: "award",
+      docImage: ""
+    },
+    {
+      id: "bts_gemastik",
+      year: "'26",
+      title: "National Finalist · GEMASTIK XIX",
+      subtitle: "TRACE revocable facial biometric templates reducing reidentification risk to 0.095%.",
+      animType: "vision",
+      docImage: ""
+    },
+    {
+      id: "bts_unair",
+      year: "'26",
+      title: "1st Place Kaggle · UNAIR",
+      subtitle: "Double first place finish in seismic magnitude prediction and compiler classification.",
+      animType: "ml",
+      docImage: ""
+    },
+    {
+      id: "bts_kse",
+      year: "'26",
+      title: "1st Place · KSE Juara USU",
+      subtitle: "GeoStunting geospatial ML targeting nutrition intervention across 514 Indonesian districts.",
+      animType: "geo",
+      docImage: ""
+    }
+  ],
   achievements: [
     {
       id: "ach_ikms",
@@ -916,7 +952,7 @@ export const CV_DATA = {
       issuer: "PT Pertamina Patra Niaga",
       year: "2026",
       animType: "award",
-      desc: "Top 20 finalist from 600+ practitioners and students nationwide for MUARA fuel routing.",
+      desc: "Silver Medal for MUARA fuel stockout forecasting and tanker routing.",
       docImage: ""
     },
     {
@@ -1055,7 +1091,7 @@ export const CV_DATA = {
     },
     {
       name: "IKMS Supply Chain Partner",
-      role: "Top 20 Finalist Team, Pertamina",
+      role: "Silver Medal Team, IKMS 2026",
       text: "His temporal demand pipeline and routing simulation cut modeled stockout events dramatically while keeping the pitch sharp.",
       initials: "IK"
     },

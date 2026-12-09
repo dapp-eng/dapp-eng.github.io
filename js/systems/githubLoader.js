@@ -1,4 +1,4 @@
-import { I18N } from '../ui/i18n.js?v=13';
+import { I18N } from '../ui/i18n.js?v=91024';
 
 const FALLBACK_REPOS = [
   {
@@ -46,6 +46,46 @@ const FALLBACK_REPOS = [
 ];
 
 let cachedRepos = null;
+
+const CACHE_KEY = 'portfolio_gh_repos_v1';
+const CACHE_TTL = 60 * 60 * 1000; // 1 jam
+
+function readRepoCache(username) {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const c = JSON.parse(raw);
+    if (!c || c.user !== username || !Array.isArray(c.repos) || !c.repos.length) return null;
+    return { repos: c.repos, fresh: Date.now() - (c.at || 0) < CACHE_TTL };
+  } catch {
+    return null;
+  }
+}
+
+function writeRepoCache(username, repos) {
+  try {
+    const slim = repos.map((r) => ({
+      name: r.name,
+      description: r.description || '',
+      language: r.language || '',
+      stargazers_count: r.stargazers_count || 0,
+      html_url: r.html_url,
+      default_branch: r.default_branch || 'main',
+      readmeLine: r.readmeLine || ''
+    }));
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ user: username, at: Date.now(), repos: slim }));
+  } catch {
+    /* storage penuh / diblokir: abaikan */
+  }
+}
+
+function esc(v) {
+  return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function safeUrl(u) {
+  return /^https:\/\/github\.com\//.test(String(u || '')) ? u : '#';
+}
 
 function cleanRepoName(name) {
   return String(name || '').replace(/[-_]+/g, ' ');
@@ -133,17 +173,17 @@ export function renderGitHubReposList(lang = 'en') {
     .map((r) => {
       const descText = r.readmeLine || (r.description ? String(r.description).replace(/-/g, ' ') : '') || defaultDesc;
       return `
-      <a class="gh-repo-card" href="${r.html_url}" target="_blank" rel="noopener">
+      <a class="gh-repo-card" href="${esc(safeUrl(r.html_url))}" target="_blank" rel="noopener">
         <div style="min-width:0;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
             <span class="mono" style="font-size:11px;color:var(--accent-sky);"><i class="fa-brands fa-github"></i> REPOSITORY</span>
             <span class="mono" style="font-size:11px;color:#fbbf24;"><i class="fa-solid fa-star"></i> ${r.stargazers_count || 0}</span>
           </div>
-          <h4 style="font-size:16px;font-weight:700;color:#ffffff;margin-bottom:6px;">${cleanRepoName(r.name)}</h4>
-          <p class="gh-repo-desc" title="${descText.replace(/"/g, '&quot;')}">${descText}</p>
+          <h4 style="font-size:16px;font-weight:700;color:#ffffff;margin-bottom:6px;">${esc(cleanRepoName(r.name))}</h4>
+          <p class="gh-repo-desc" title="${esc(descText)}">${esc(descText)}</p>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid rgba(147,197,253,0.12);">
-          <span class="mono" style="font-size:11px;color:#cbdcf2;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${langDotColor(r.language)};margin-right:6px;"></span>${r.language || 'Python'}</span>
+          <span class="mono" style="font-size:11px;color:#cbdcf2;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${langDotColor(r.language)};margin-right:6px;"></span>${esc(r.language || 'Python')}</span>
           <span class="mono" style="font-size:11px;color:var(--accent-sky);">${openLabel} <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </div>
       </a>
@@ -178,33 +218,55 @@ function renderGitHubSkeleton() {
 }
 
 export async function loadGitHubOtherProjects(username = 'dapp-eng', lang = 'en') {
-  renderGitHubSkeleton();
-  let repos = FALLBACK_REPOS;
-  let fromApi = false;
+  const cached = readRepoCache(username);
+
+  // Cache masih segar: tanpa request sama sekali.
+  if (cached?.fresh) {
+    cachedRepos = cached.repos;
+    renderGitHubReposList(lang);
+    return;
+  }
+
+  // Cache basi tetap ditampilkan dulu; kalau tidak ada, baru skeleton.
+  if (cached) {
+    cachedRepos = cached.repos;
+    renderGitHubReposList(lang);
+  } else {
+    renderGitHubSkeleton();
+  }
+
+  let repos = null;
   try {
     const res = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=updated&per_page=9`);
     if (res.ok) {
       const data = await res.json();
       if (Array.isArray(data) && data.length > 0) {
         repos = data.filter((r) => !r.fork).slice(0, 6);
-        fromApi = true;
       }
     }
   } catch {
-    repos = FALLBACK_REPOS;
+    repos = null;
+  }
+
+  // API gagal / kena rate limit: pakai cache basi, baru fallback statis.
+  if (!repos) {
+    if (!cached) {
+      cachedRepos = FALLBACK_REPOS.map((r) => ({ ...r, readmeLine: '' }));
+      renderGitHubReposList(lang);
+    }
+    return;
   }
 
   cachedRepos = repos.map((r) => ({ ...r, readmeLine: '' }));
   renderGitHubReposList(lang);
 
-  if (fromApi) {
-    const readmeResults = await Promise.allSettled(
-      cachedRepos.map((r) => fetchRepoReadmeLine(username, r))
-    );
-    cachedRepos = cachedRepos.map((r, i) => ({
-      ...r,
-      readmeLine: readmeResults[i].status === 'fulfilled' ? readmeResults[i].value : ''
-    }));
-    renderGitHubReposList(lang);
-  }
+  const readmeResults = await Promise.allSettled(
+    cachedRepos.map((r) => fetchRepoReadmeLine(username, r))
+  );
+  cachedRepos = cachedRepos.map((r, i) => ({
+    ...r,
+    readmeLine: readmeResults[i].status === 'fulfilled' ? readmeResults[i].value : ''
+  }));
+  renderGitHubReposList(lang);
+  writeRepoCache(username, cachedRepos);
 }

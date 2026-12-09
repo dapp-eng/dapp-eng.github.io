@@ -1,3 +1,6 @@
+import { refineObjects, studioEnvironment } from './realism.js';
+import { LITE, dprCap } from '../systems/perf.js';
+
 let milestoneCleanup = null;
 let effectsBound = false;
 
@@ -26,15 +29,15 @@ export function initExpMilestoneScene() {
 
   if (typeof THREE !== 'undefined') {
     renderer = new THREE.WebGLRenderer({ canvas: starCanvas, alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(dprCap(2));
     renderer.setSize(96, 96, false);
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.28;
+    renderer.toneMappingExposure = 1.08;
 
     scene = new THREE.Scene();
     camera = new THREE.PerspectiveCamera(40, 1, 0.1, 40);
-    camera.position.set(0, 0.3, 3.6);
+    camera.position.set(0, 0, 3.6);
     camera.lookAt(0, 0, 0);
 
     const ambLight = new THREE.AmbientLight(0xdbeafe, 0.85);
@@ -49,80 +52,87 @@ export function initExpMilestoneScene() {
     root = new THREE.Group();
     scene.add(root);
 
-    const starMat = new THREE.MeshStandardMaterial({
-      color: 0xfbbf24,
-      metalness: 0.78,
-      roughness: 0.18,
-      emissive: 0x92400e,
-      emissiveIntensity: 0.3
+    const starMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf2b01a,
+      metalness: 0.62,
+      roughness: 0.2,
+      clearcoat: 0.8,
+      clearcoatRoughness: 0.1,
+      emissive: 0xb45309,
+      emissiveIntensity: 0.28,
+      flatShading: true
     });
 
-    starA = new THREE.Mesh(new THREE.OctahedronGeometry(0.54, 0), starMat);
-    starB = new THREE.Mesh(new THREE.OctahedronGeometry(0.54, 0), starMat);
-    starB.rotation.z = Math.PI / 4;
-    starB.rotation.y = Math.PI / 4;
-    starB.scale.set(0.88, 0.88, 0.88);
-    root.add(starA, starB);
-
-    const coreMesh = new THREE.Mesh(
-      new THREE.SphereGeometry(0.22, 20, 20),
-      new THREE.MeshBasicMaterial({ color: 0xfef3c7 })
+    starA = new THREE.Mesh(new THREE.OctahedronGeometry(0.58, 0), starMat);
+    starA.scale.set(0.92, 1.12, 0.92);
+    root.add(starA);
+    starB = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.3, 0),
+      new THREE.MeshBasicMaterial({ color: 0xfff1b8, transparent: true, opacity: 0.5 })
     );
-    root.add(coreMesh);
+    root.add(starB);
 
     outerRingGroup = new THREE.Group();
     const outerRing = new THREE.Mesh(
-      new THREE.TorusGeometry(0.92, 0.042, 16, 48),
-      new THREE.MeshStandardMaterial({
-        color: 0x2563eb,
-        metalness: 0.55,
-        roughness: 0.24,
-        emissive: 0x0c4a6e,
-        emissiveIntensity: 0.36
+      new THREE.TorusGeometry(0.94, 0.03, 16, 96),
+      new THREE.MeshPhysicalMaterial({
+        color: 0xa9dcff,
+        metalness: 0.5,
+        roughness: 0.2,
+        clearcoat: 0.7,
+        emissive: 0x38bdf8,
+        emissiveIntensity: 0.38
       })
     );
     outerRingGroup.add(outerRing);
 
     const beaconDot = new THREE.Mesh(
-      new THREE.SphereGeometry(0.085, 14, 14),
+      new THREE.SphereGeometry(0.075, 14, 14),
       new THREE.MeshBasicMaterial({ color: 0xffffff })
     );
-    beaconDot.position.set(0.92, 0, 0);
+    beaconDot.position.set(0.94, 0, 0);
     outerRingGroup.add(beaconDot);
-    outerRingGroup.rotation.x = 1.08;
-    outerRingGroup.rotation.y = 0.36;
+    outerRingGroup.position.set(0.09, -0.05, 0);
+    outerRingGroup.rotation.set(1.12, 0.3, -0.5);
     root.add(outerRingGroup);
 
     innerRing = new THREE.Mesh(
-      new THREE.TorusGeometry(0.76, 0.028, 14, 42),
+      new THREE.TorusGeometry(0.8, 0.022, 14, 96),
       new THREE.MeshStandardMaterial({
-        color: 0x38bdf8,
-        metalness: 0.45,
+        color: 0xe4f5ff,
+        metalness: 0.4,
         roughness: 0.22,
-        emissive: 0x0284c7,
-        emissiveIntensity: 0.42
+        emissive: 0x7dd3fc,
+        emissiveIntensity: 0.45
       })
     );
-    innerRing.rotation.x = -0.92;
-    innerRing.rotation.y = -0.52;
+    innerRing.position.set(-0.1, 0.07, 0);
+    innerRing.rotation.set(0.46, -0.92, 0.3);
     root.add(innerRing);
+    scene.environment = studioEnvironment(renderer);
+    refineObjects(root);
+    [outerRing, innerRing].forEach((ring) => { ring.material.envMapIntensity = 0.45; });
   }
 
   let waypoints = [];
   let tlWidth = 0;
   let tlHeight = 0;
   let dpr = 1;
+  let dirty = null;
+  let idleKey = '';
 
   function syncCanvasSize(tRect) {
     const nextW = Math.max(1, Math.round(tRect.width));
     const nextH = Math.max(1, Math.round(tRect.height));
-    const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+    const nextDpr = 1;
     if (nextW !== tlWidth || nextH !== tlHeight || nextDpr !== dpr) {
       tlWidth = nextW;
       tlHeight = nextH;
       dpr = nextDpr;
       trailCanvas.width = Math.floor(tlWidth * dpr);
       trailCanvas.height = Math.floor(tlHeight * dpr);
+      dirty = null;
+      idleKey = '';
       if (trailCtx) {
         trailCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
@@ -132,11 +142,14 @@ export function initExpMilestoneScene() {
   function refreshWaypoints(tRect) {
     const pts = [];
     timeline.querySelectorAll('.timeline-card').forEach((card) => {
+      const node = card.closest('.timeline-item-row')?.querySelector('.timeline-node-dot')?.getBoundingClientRect();
+      const nodeY = node ? node.top - tRect.top + node.height / 2 : card.getBoundingClientRect().top - tRect.top + 36;
       const dock = card.querySelector('.timeline-star-dock');
       if (dock) {
         const d = dock.getBoundingClientRect();
         pts.push({
           el: dock,
+          nodeY,
           x: d.left - tRect.left + d.width / 2,
           y: d.top - tRect.top + d.height / 2
         });
@@ -147,6 +160,7 @@ export function initExpMilestoneScene() {
       const isRight = row?.classList.contains('right');
       pts.push({
         el: null,
+        nodeY,
         x: isRight ? c.right - tRect.left - 8 : c.left - tRect.left + 8,
         y: c.top - tRect.top + 8
       });
@@ -160,38 +174,25 @@ export function initExpMilestoneScene() {
     refreshWaypoints(tRect);
   }
 
-  function computeScrollTarget(tRect) {
-    if (waypoints.length === 0) return { x: tlWidth * 0.5, y: 40 };
-    if (waypoints.length === 1) return waypoints[0];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const triggerLocalY = window.innerHeight * 0.54 - tRect.top;
-    const first = waypoints[0];
-    const last = waypoints[waypoints.length - 1];
+  const beamPercent = (tRect) =>
+    Math.max(0, Math.min(100, ((window.innerHeight * 0.56 - tRect.top) / Math.max(1, tRect.height)) * 100));
 
-    if (triggerLocalY <= first.y) return { x: first.x, y: first.y };
-    if (triggerLocalY >= last.y) return { x: last.x, y: last.y };
-
-    for (let i = 0; i < waypoints.length - 1; i += 1) {
-      const a = waypoints[i];
-      const b = waypoints[i + 1];
-      if (triggerLocalY >= a.y && triggerLocalY <= b.y) {
-        const span = Math.max(1, b.y - a.y);
-        const u = Math.min(1, Math.max(0, (triggerLocalY - a.y) / span));
-        const ease = u * u * (3 - 2 * u);
-        const arcLift = -Math.sin(u * Math.PI) * Math.min(44, Math.abs(b.x - a.x) * 0.1);
-        return {
-          x: a.x + (b.x - a.x) * ease,
-          y: a.y + (b.y - a.y) * ease + arcLift
-        };
-      }
+  function reachedIndex(beamY, current) {
+    let idx = 0;
+    for (let i = 0; i < waypoints.length; i += 1) {
+      const slack = i === current ? 8 : 0;
+      if (beamY >= waypoints[i].nodeY - slack) idx = i;
     }
-    return last;
+    return idx;
   }
 
   measureLayout();
-  const initialTarget = computeScrollTarget(timeline.getBoundingClientRect());
-  let starX = initialTarget.x;
-  let starY = initialTarget.y;
+  let dockIndex = 0;
+  let flight = null;
+  let starX = waypoints[0]?.x || 0;
+  let starY = waypoints[0]?.y || 0;
   let visible = true;
   let wasHidden = true;
   let rafId = 0;
@@ -240,32 +241,60 @@ export function initExpMilestoneScene() {
     syncCanvasSize(tRect);
     refreshWaypoints(tRect);
 
-    const target = computeScrollTarget(tRect);
+    const beamEl = document.getElementById('timeline-progress-beam');
+    const beamPct = beamPercent(tRect);
+    if (beamEl) beamEl.style.setProperty('--line-progress', `${beamPct.toFixed(1)}%`);
+    if (!waypoints.length) return;
+
+    const reached = reachedIndex((beamPct / 100) * tRect.height, dockIndex);
     if (wasHidden) {
       wasHidden = false;
-      starX = target.x;
-      starY = target.y;
+      dockIndex = reached;
+      flight = null;
+      starX = waypoints[reached].x;
+      starY = waypoints[reached].y;
       trail.length = 0;
       sparks.length = 0;
+    } else if (reached !== dockIndex) {
+      dockIndex = reached;
+      const dist = Math.hypot(waypoints[reached].x - starX, waypoints[reached].y - starY);
+      flight = reduceMotion ? null : {
+        x: starX,
+        y: starY,
+        t: 0,
+        duration: Math.min(0.95, 0.55 + dist / 2800),
+        retarget: Boolean(flight)
+      };
     }
+    dockIndex = Math.min(dockIndex, waypoints.length - 1);
+
     const prevX = starX;
     const prevY = starY;
-    const smooth = 1 - Math.exp(-36 * dt);
-    starX += (target.x - starX) * smooth;
-    starY += (target.y - starY) * smooth;
+    const dest = waypoints[dockIndex];
+    if (flight) {
+      flight.t = Math.min(1, flight.t + dt / flight.duration);
+      const u = flight.t;
+      const ease = flight.retarget ? 1 - (1 - u) ** 3 : u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2;
+      const lift = Math.sin(ease * Math.PI) * Math.min(56, 10 + Math.abs(dest.x - flight.x) * 0.12);
+      starX = flight.x + (dest.x - flight.x) * ease;
+      starY = flight.y + (dest.y - flight.y) * ease - lift;
+      if (u >= 1) flight = null;
+    } else {
+      starX = dest.x;
+      starY = dest.y;
+    }
 
     const vx = starX - prevX;
     const vy = starY - prevY;
     const speed = Math.hypot(vx, vy);
 
-    starWrap.style.left = `${starX.toFixed(2)}px`;
-    starWrap.style.top = `${starY.toFixed(2)}px`;
+    starWrap.style.transform = `translate3d(${starX.toFixed(2)}px, ${starY.toFixed(2)}px, 0) translate(-50%, -50%)`;
 
     for (let i = 0; i < waypoints.length; i += 1) {
       const wp = waypoints[i];
       if (wp.el) {
         const d = Math.hypot(starX - wp.x, starY - wp.y);
-        wp.el.classList.toggle('is-docked', d < 28);
+        wp.el.classList.toggle('is-docked', d < 14);
       }
     }
 
@@ -303,8 +332,21 @@ export function initExpMilestoneScene() {
       if (sp.life >= sp.maxLife) sparks.splice(i, 1);
     }
 
-    if (trailCtx) {
-      trailCtx.clearRect(0, 0, tlWidth, tlHeight);
+    const nextIdleKey = !trail.length && !sparks.length && speed < 0.05 ? `${starX.toFixed(0)},${starY.toFixed(0)}` : '';
+    if (trailCtx && (!nextIdleKey || nextIdleKey !== idleKey)) {
+      idleKey = nextIdleKey;
+      let x0 = starX, y0 = starY, x1 = starX, y1 = starY;
+      [trail, sparks].forEach((list) => list.forEach((p) => {
+        x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y);
+        x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y);
+      }));
+      const area = [x0 - 60, y0 - 60, x1 + 60, y1 + 60];
+      const old = dirty || area;
+      trailCtx.clearRect(
+        Math.min(old[0], area[0]), Math.min(old[1], area[1]),
+        Math.max(old[2], area[2]) - Math.min(old[0], area[0]), Math.max(old[3], area[3]) - Math.min(old[1], area[1])
+      );
+      dirty = area;
 
       if (trail.length > 1) {
         trailCtx.lineCap = 'round';
@@ -321,7 +363,7 @@ export function initExpMilestoneScene() {
           trailCtx.strokeStyle = `rgba(56, 189, 248, ${(alpha * 0.42).toFixed(3)})`;
           trailCtx.lineWidth = Math.max(2, progress * 15 * fade);
           trailCtx.shadowColor = 'rgba(56, 189, 248, 0.5)';
-          trailCtx.shadowBlur = 12;
+          trailCtx.shadowBlur = LITE ? 0 : 12;
           trailCtx.stroke();
 
           trailCtx.beginPath();
@@ -330,21 +372,11 @@ export function initExpMilestoneScene() {
           trailCtx.strokeStyle = `rgba(253, 224, 71, ${(alpha * 0.78).toFixed(3)})`;
           trailCtx.lineWidth = Math.max(1, progress * 6.5 * fade);
           trailCtx.shadowColor = 'rgba(251, 191, 36, 0.85)';
-          trailCtx.shadowBlur = 8;
+          trailCtx.shadowBlur = LITE ? 0 : 8;
           trailCtx.stroke();
         }
         trailCtx.shadowBlur = 0;
       }
-
-      const auraR = 24 + Math.min(18, speed * 1.4);
-      const aura = trailCtx.createRadialGradient(starX, starY, 2, starX, starY, auraR);
-      aura.addColorStop(0, 'rgba(254, 243, 199, 0.42)');
-      aura.addColorStop(0.45, 'rgba(56, 189, 248, 0.16)');
-      aura.addColorStop(1, 'rgba(56, 189, 248, 0)');
-      trailCtx.fillStyle = aura;
-      trailCtx.beginPath();
-      trailCtx.arc(starX, starY, auraR, 0, Math.PI * 2);
-      trailCtx.fill();
 
       for (let i = 0; i < sparks.length; i += 1) {
         const sp = sparks[i];
@@ -360,10 +392,14 @@ export function initExpMilestoneScene() {
 
     if (renderer && scene && camera && root) {
       const spinRate = 0.85 + Math.min(3.4, speed * 0.18);
+      const sec = now * 0.001;
       starA.rotation.y += dt * spinRate;
       starB.rotation.y -= dt * spinRate * 0.75;
+      starB.rotation.x += dt * spinRate * 0.4;
       outerRingGroup.rotation.z += dt * spinRate * 0.85;
       innerRing.rotation.z -= dt * spinRate * 1.02;
+      outerRingGroup.rotation.x = 1.12 + Math.sin(sec * 0.7) * 0.09;
+      innerRing.rotation.y = -0.92 + Math.cos(sec * 0.6) * 0.1;
       root.rotation.z = Math.max(-0.35, Math.min(0.35, -vx * 0.014));
       root.position.y = Math.sin(now * 0.0028) * 0.065;
       renderer.render(scene, camera);
@@ -436,7 +472,7 @@ export function initSlateCursorAndParticles() {
     const rect = section.getBoundingClientRect();
     width = Math.max(1, Math.floor(rect.width));
     height = Math.max(1, Math.floor(rect.height));
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = dprCap(LITE ? 1 : 2);
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -499,11 +535,119 @@ export function initSlateCursorAndParticles() {
 
       ctx.font = `600 ${p.size}px "JetBrains Mono", monospace`;
       ctx.shadowColor = `rgba(${p.tone}, ${Math.min(0.85, 0.35 + boost)})`;
-      ctx.shadowBlur = boost > 0 ? 14 : 8;
+      ctx.shadowBlur = LITE ? 0 : boost > 0 ? 14 : 8;
       ctx.fillStyle = `rgba(${p.tone}, ${Math.min(0.62, p.alpha + boost)})`;
       ctx.fillText(p.sym, p.x, p.y);
     }
     ctx.shadowBlur = 0;
+  }
+  requestAnimationFrame(frame);
+}
+
+export function initAmbientBackgrounds() {
+  const canvases = Array.from(document.querySelectorAll('.section-ambient-canvas'));
+  if (canvases.length === 0) return;
+
+  const states = canvases.map((canvas) => {
+    const ctx = canvas.getContext('2d');
+    const mode = canvas.dataset.ambientMode || 'paper';
+    const parent = canvas.parentElement;
+    const nodes = Array.from({ length: mode === 'slate' ? 22 : 16 }, (_, idx) => ({
+      x: Math.random(),
+      y: Math.random(),
+      vx: (Math.random() - 0.5) * 0.00018,
+      vy: -0.00012 - Math.random() * 0.00016,
+      r: 2.2 + (idx % 4) * 1.1,
+      phase: Math.random() * Math.PI * 2,
+      kind: idx % 3
+    }));
+    const st = { canvas, ctx, mode, parent, nodes, w: 0, h: 0, visible: false };
+
+    function resize() {
+      if (!parent) return;
+      const r = parent.getBoundingClientRect();
+      st.w = Math.max(1, Math.floor(r.width));
+      st.h = Math.max(1, Math.floor(r.height));
+      const dpr = dprCap(LITE ? 1 : 1.5);
+      canvas.width = Math.floor(st.w * dpr);
+      canvas.height = Math.floor(st.h * dpr);
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    if ('ResizeObserver' in window && parent) {
+      new ResizeObserver(resize).observe(parent);
+    }
+    if ('IntersectionObserver' in window && parent) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((e) => { st.visible = e.isIntersecting; });
+      }, { threshold: 0.02 }).observe(parent);
+    } else {
+      st.visible = true;
+    }
+    return st;
+  });
+
+  function frame(ts) {
+    requestAnimationFrame(frame);
+    const isDark = document.documentElement.getAttribute('data-brightness') === 'dark';
+
+    for (let sIdx = 0; sIdx < states.length; sIdx += 1) {
+      const st = states[sIdx];
+      if (!st.visible || !st.ctx || st.w < 2 || st.h < 2) continue;
+      const { ctx, w, h, mode, nodes } = st;
+      ctx.clearRect(0, 0, w, h);
+
+      const dotCol = mode === 'slate'
+        ? 'rgba(56, 189, 248, 0.34)'
+        : isDark
+          ? 'rgba(96, 165, 250, 0.24)'
+          : 'rgba(29, 111, 232, 0.16)';
+      const lineCol = mode === 'slate'
+        ? 'rgba(56, 189, 248, 0.09)'
+        : isDark
+          ? 'rgba(96, 165, 250, 0.08)'
+          : 'rgba(29, 111, 232, 0.065)';
+
+      for (let i = 0; i < nodes.length; i += 1) {
+        const n = nodes[i];
+        n.x += n.vx + Math.sin(ts * 0.0005 + n.phase) * 0.00009;
+        n.y += n.vy;
+        if (n.y < -0.05) { n.y = 1.05; n.x = Math.random(); }
+        if (n.x < -0.05) n.x = 1.05;
+        if (n.x > 1.05) n.x = -0.05;
+
+        const px = n.x * w;
+        const py = n.y * h;
+
+        for (let j = i + 1; j < nodes.length; j += 1) {
+          const m = nodes[j];
+          const mx = m.x * w;
+          const my = m.y * h;
+          const dist = Math.hypot(px - mx, py - my);
+          if (dist < 175) {
+            ctx.strokeStyle = lineCol;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(mx, my);
+            ctx.stroke();
+          }
+        }
+
+        ctx.fillStyle = dotCol;
+        if (n.kind === 1) {
+          ctx.strokeStyle = dotCol;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.arc(px, py, n.r + 2.2, 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.arc(px, py, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
   }
   requestAnimationFrame(frame);
 }

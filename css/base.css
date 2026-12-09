@@ -61,6 +61,7 @@ select {
     linear-gradient(var(--grid-paper) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-paper) 1px, transparent 1px);
   background-size: 32px 32px;
+  overflow-x: clip;
 }
 
 .section-paper-alt {
@@ -69,6 +70,24 @@ select {
   background-color: var(--bg-paper-alt);
   background-image: radial-gradient(var(--border-light) 1.15px, transparent 1.15px);
   background-size: 22px 22px;
+  overflow-x: clip;
+}
+
+.section-ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.section-paper > .container,
+.section-paper-alt > .container,
+.section-room > .container,
+.section-slate > .container {
+  position: relative;
+  z-index: 2;
 }
 
 .section-slate {
@@ -133,34 +152,69 @@ select {
   z-index: 1;
 }
 
-.section-paper::before,
-.section-paper-alt::before,
-.section-room::before {
-  content: '';
+main {
+  position: relative;
+}
+
+.sunlight-flow {
   position: absolute;
   inset: 0;
-  pointer-events: none;
   z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
   opacity: 0;
-  transition: opacity 0.6s ease;
+  transition: opacity 1.2s ease;
+  contain: layout paint style;
 }
 
-[data-time-theme="morning"][data-brightness="light"] .section-paper::before,
-[data-time-theme="morning"][data-brightness="light"] .section-paper-alt::before,
-[data-time-theme="morning"][data-brightness="light"] .section-room::before {
-  opacity: 1;
-  background:
-    radial-gradient(560px circle at 8% 0%, rgba(254, 240, 138, 0.24), rgba(253, 186, 116, 0.08) 44%, transparent 72%),
-    linear-gradient(125deg, rgba(255, 247, 222, 0.28) 0%, transparent 46%);
+/* Strength, colour and direction come from js/systems/sunProfile.js (driven by the hour). */
+[data-brightness="light"]:not([data-time-theme="night"]) .sunlight-flow {
+  opacity: var(--sun-k, 0.7);
 }
 
-[data-time-theme="golden"][data-brightness="light"] .section-paper::before,
-[data-time-theme="golden"][data-brightness="light"] .section-paper-alt::before,
-[data-time-theme="golden"][data-brightness="light"] .section-room::before {
-  opacity: 1;
+.sunlight-flow .sun-glow {
+  position: absolute;
+  inset: 0;
   background:
-    radial-gradient(640px circle at 92% 8%, rgba(251, 146, 60, 0.18), rgba(245, 158, 11, 0.08) 46%, transparent 74%),
-    linear-gradient(235deg, rgba(251, 191, 36, 0.14) 0%, rgba(251, 146, 60, 0.06) 34%, transparent 62%);
+    radial-gradient(ellipse 820px 1100px at var(--sun-x, 12%) 160px, rgba(var(--sun-warm, 255, 196, 92), 0.2), rgba(var(--sun-hot, 249, 140, 40), 0.07) 46%, transparent 74%),
+    linear-gradient(calc(var(--sun-deg, 124deg) - 6deg), rgba(var(--sun-warm, 255, 196, 92), 0.11) 0%, rgba(var(--sun-hot, 249, 140, 40), 0.04) 32%, transparent 58%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.7) 22%, rgba(0, 0, 0, 0.32) 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.7) 22%, rgba(0, 0, 0, 0.32) 55%, transparent 100%);
+}
+
+.sunlight-flow .sun-shaft {
+  position: absolute;
+  top: -40px;
+  height: 112%;
+  transform-origin: 50% 0;
+  margin-left: calc(var(--sun-shift, 0) * 1%);
+  transform: rotate(calc(var(--sun-angle, -8deg) * var(--sun-amp, 1)));
+  background: linear-gradient(90deg, transparent 0%, rgba(var(--sun-warm, 255, 196, 92), var(--sun-alpha, 0.14)) 50%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.62) 30%, rgba(0, 0, 0, 0.26) 64%, transparent 96%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.62) 30%, rgba(0, 0, 0, 0.26) 64%, transparent 96%);
+  animation: sunShaftBreath 11s ease-in-out infinite alternate;
+}
+
+.sunlight-flow .s1 { left: 5%;  width: 190px; --sun-alpha: 0.15; animation-delay: -1s; }
+.sunlight-flow .s2 { left: 17%; width: 120px; --sun-alpha: 0.12; animation-delay: -4s; animation-duration: 13s; }
+.sunlight-flow .s3 { left: 29%; width: 250px; --sun-alpha: 0.10; animation-delay: -7s; animation-duration: 15s; }
+.sunlight-flow .s4 { left: 43%; width: 90px;  --sun-alpha: 0.09; animation-delay: -9s; animation-duration: 12s; }
+
+@keyframes sunShaftBreath {
+  from { opacity: 0.62; }
+  to   { opacity: 1; }
+}
+
+@media (max-width: 760px) {
+  .sunlight-flow { --sun-amp: 0.4; }
+  .sunlight-flow .s1 { left: -2%; width: 130px; }
+  .sunlight-flow .s2 { left: 24%; width: 90px; }
+  .sunlight-flow .s3 { left: 46%; width: 160px; }
+  .sunlight-flow .s4 { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunlight-flow .sun-shaft { animation: none; }
 }
 
 .section-header {

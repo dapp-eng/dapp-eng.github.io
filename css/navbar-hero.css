@@ -197,6 +197,11 @@ body.admin-active .admin-active-pill {
 
 .mobile-menu-btn {
   display: none;
+  box-sizing: border-box;
+  flex: 0 0 36px;
+  min-width: 36px;
+  aspect-ratio: 1 / 1;
+  padding: 0;
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -231,26 +236,21 @@ body.admin-active .admin-active-pill {
   z-index: 2;
   opacity: 0;
   transition: opacity 0.6s ease;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
 }
 
-[data-time-theme="morning"][data-brightness="light"] .hero-workbench::before {
+[data-brightness="light"]:not([data-time-theme="night"]) .hero-workbench::before {
   opacity: 1;
   background:
-    radial-gradient(620px circle at 12% 10%, rgba(255, 243, 199, 0.26), rgba(251, 191, 36, 0.08) 45%, transparent 72%),
-    linear-gradient(124deg, rgba(255, 244, 214, 0.2) 0%, rgba(253, 230, 138, 0.08) 28%, transparent 56%);
-}
-
-[data-time-theme="golden"][data-brightness="light"] .hero-workbench::before {
-  opacity: 1;
-  background:
-    radial-gradient(680px circle at 88% 20%, rgba(251, 146, 60, 0.25), rgba(245, 158, 11, 0.11) 46%, transparent 72%),
-    linear-gradient(236deg, rgba(251, 146, 60, 0.22) 0%, rgba(251, 191, 36, 0.11) 28%, rgba(253, 186, 116, 0.04) 48%, transparent 68%);
+    radial-gradient(660px circle at var(--sun-x, 12%) 10%, rgba(var(--sun-warm, 255, 196, 92), calc(0.3 * var(--sun-k, 0.8))), rgba(var(--sun-hot, 249, 140, 40), calc(0.14 * var(--sun-k, 0.8))) 45%, transparent 74%),
+    linear-gradient(var(--sun-deg, 124deg), rgba(var(--sun-warm, 255, 196, 92), calc(0.24 * var(--sun-k, 0.8))) 0%, rgba(var(--sun-hot, 249, 140, 40), calc(0.12 * var(--sun-k, 0.8))) 30%, transparent 62%);
 }
 
 #workbench-canvas-wrap {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 0;
 }
 
 #workbench-canvas {
@@ -466,11 +466,22 @@ body.admin-active .admin-active-pill {
   box-shadow: var(--shadow-float);
   backdrop-filter: blur(12px);
   color: var(--text-primary);
-  transition: transform 0.3s var(--ease-spring);
+  transition: box-shadow 0.3s ease;
+  animation: chipFloatDrift 4.4s ease-in-out infinite;
 }
 
 .hero-float-chip:hover {
-  transform: translateY(-4px);
+  animation-play-state: paused;
+  box-shadow: var(--shadow-deep);
+}
+
+@keyframes chipFloatDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0);
+  }
 }
 
 .chip-ico {
@@ -501,11 +512,11 @@ body.admin-active .admin-active-pill {
   line-height: 1.2;
 }
 
-.chip-pos-1 { top: 8%; left: 7%; transform: rotate(-2deg); }
-.chip-pos-2 { top: 6%; right: 2%; transform: rotate(2deg); }
-.chip-pos-3 { top: 44%; left: 1%; transform: rotate(1.5deg); }
-.chip-pos-4 { top: 36%; right: 1%; transform: rotate(-1.5deg); }
-.chip-pos-5 { bottom: 6%; left: 4%; transform: rotate(-1.5deg); }
+.chip-pos-1 { top: 8%; left: 7%; rotate: -2deg; animation-delay: 0s; }
+.chip-pos-2 { top: 6%; right: 2%; rotate: 2deg; animation-delay: 0.8s; }
+.chip-pos-3 { top: 44%; left: 1%; rotate: 1.5deg; animation-delay: 1.6s; }
+.chip-pos-4 { top: 36%; right: 1%; rotate: -1.5deg; animation-delay: 2.3s; }
+.chip-pos-5 { bottom: 6%; left: 4%; rotate: -1.5deg; animation-delay: 3.1s; }
 
 .hero-role-stack {
   pointer-events: auto;
@@ -521,7 +532,8 @@ body.admin-active .admin-active-pill {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  transform: rotate(-1.5deg);
+  rotate: -1.5deg;
+  animation: chipFloatDrift 5.2s ease-in-out 1.4s infinite;
 }
 
 .hero-role-item {

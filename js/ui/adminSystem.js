@@ -1,4 +1,9 @@
-import { savePortfolioState, resetPortfolioState } from '../data/defaultState.js?v=17';
+import { savePortfolioState, resetPortfolioState } from '../data/defaultState.js?v=91024';
+import { listPageText, setPageText } from './pageText.js?v=91024';
+import { mountPublisher, publishNow, autoPublishReady } from './publisher.js?v=91024';
+import { mountEditor, readImage } from './adminEditor.js?v=91024';
+import { I18N } from './i18n.js?v=91024';
+import { resolveProjectDetails } from '../data/projectDetails.js?v=91024';
 
 const PASSCODE_SHA256 = '3fb0d6f69044fc3507a59e868fc60ce07124c55c0179646ebc26122167603fd8';
 
@@ -17,25 +22,23 @@ async function verifyPasscode(input) {
   return false;
 }
 
-function compressImageToDataUrl(file, maxW = 1080, quality = 0.82) {
-  return new Promise((resolve) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const scale = Math.min(1, maxW / img.width);
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL('image/jpeg', quality));
-      };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
-  });
+const TAB_NAMES = {
+  projects: 'Projects', clips: 'Highlights', bts: 'Behind the Scenes', experiences: 'Experience', achievements: 'Awards',
+  certifications: 'Certificates', skills: 'Skills', radarAxes: 'Skill matrix', highlightStats: 'Statistik',
+  partners: 'Partners', techMarqueeRow1: 'Tools baris 1', techMarqueeRow2: 'Tools baris 2',
+  publication: 'Publication', profile: 'Profile', ui: 'Judul & tombol', pageText: 'Teks halaman', testimonials: 'Notes'
+};
+
+function download(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+const addLabel = (tab) => (tab === 'bts' ? 'BTS PHOTO' : tab.slice(0, -1).toUpperCase());
 
 function escAttr(str) {
   return String(str || '')
@@ -54,7 +57,27 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
   const activeBadge = document.getElementById('admin-active-pill');
   const secretDot = document.getElementById('secret-dot-trigger');
 
+  let publishTimer = null;
+
+  function persist(next) {
+    const ok = savePortfolioState(next);
+    if (autoPublishReady()) {
+      clearTimeout(publishTimer);
+      publishTimer = setTimeout(async () => {
+        try {
+          showToast?.('Menerbitkan ke semua pengunjung...');
+          await publishNow(getState());
+          showToast?.('Terbit. Tunggu build GitHub Pages lalu muat ulang.');
+        } catch (err) {
+          showToast?.(err.message || 'Gagal menerbitkan.');
+        }
+      }, 1500);
+    }
+    return ok;
+  }
+
   let activeTab = 'projects';
+  let pendingBtsPhoto = '';
   let addDrawerOpen = false;
   let fbPendingList = [];
   let fbApprovedList = [];
@@ -99,6 +122,7 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
 
   function openPanel(tab = 'projects', focusId = null) {
     activeTab = tab;
+    pendingBtsPhoto = '';
     addDrawerOpen = false;
     adminModal?.classList.add('open');
     if (tab === 'testimonials') {
@@ -251,6 +275,31 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
         </div>
       `;
     }
+    if (tab === 'bts') {
+      return `
+        <div class="admin-form-grid">
+          <div class="form-field span-2">
+            <label>Photo Title</label>
+            <input class="form-control" id="new-bts-title" placeholder="e.g., Team prep before the final pitch">
+          </div>
+          <div class="form-field">
+            <label>Short Year</label>
+            <input class="form-control" id="new-bts-year" placeholder="'27">
+          </div>
+          <div class="form-field">
+            <label>Photo</label>
+            <input type="file" class="form-control" id="new-bts-file" accept="image/*">
+          </div>
+          <div class="form-field span-2">
+            <label>Caption</label>
+            <input class="form-control" id="new-bts-sub" placeholder="Short story behind this moment...">
+          </div>
+          <div class="form-field span-2">
+            <img class="adx-preview" id="new-bts-preview" alt="" hidden>
+          </div>
+        </div>
+      `;
+    }
     if (tab === 'achievements') {
       return `
         <div class="admin-form-grid">
@@ -287,10 +336,32 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
     `;
   }
 
+  function mountPageText(host, state) {
+    const entries = listPageText(state);
+    host.innerHTML = `<input type="search" class="form-control adx-search" placeholder="Cari teks atau bagian...">
+      <p>Kosongkan kolom untuk kembali ke teks asli. Teks pada scene 3D berubah setelah halaman dimuat ulang. Teks yang baru muncul saat diklik (misalnya game) masuk daftar setelah pernah dibuka.</p>
+      ${entries.map((e, i) => `<label class="adx-field adx-text"><span>${escAttr(e.key.split('::')[0])}: ${escAttr(e.original)}</span><input class="form-control" data-i="${i}" value="${escAttr(state.pageText[e.key] || '')}" placeholder="${escAttr(e.original)}"></label>`).join('')}`;
+    host.querySelector('.adx-search').oninput = (ev) => {
+      const q = ev.target.value.toLowerCase();
+      host.querySelectorAll('.adx-text').forEach((row, i) => { row.hidden = !entries[i].key.toLowerCase().includes(q); });
+    };
+    host.querySelectorAll('input[data-i]').forEach((input) => {
+      input.onchange = () => {
+        const { key } = entries[Number(input.dataset.i)];
+        if (input.value.trim()) state.pageText[key] = input.value.trim();
+        else delete state.pageText[key];
+        const ok = persist(state);
+        setPageText(state.pageText);
+        showToast?.(ok ? 'Teks disimpan.' : 'Penyimpanan browser penuh.');
+      };
+    });
+  }
+
   function renderBody(focusId = null) {
+    pendingBtsPhoto = '';
     const state = getState();
-    const tabs = ['projects', 'clips', 'experiences', 'achievements', 'certifications', 'testimonials', 'profile'];
-    const hasAddDrawer = activeTab !== 'profile' && activeTab !== 'testimonials';
+    const tabs = Object.keys(TAB_NAMES);
+    const hasAddDrawer = ['projects', 'clips', 'bts', 'experiences', 'achievements', 'certifications'].includes(activeTab);
 
     const topBar = `
       <div class="admin-toolbar-wrap">
@@ -299,17 +370,18 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
             ${tabs
               .map(
                 (t) =>
-                  `<button class="admin-tab-btn ${t === activeTab ? 'active' : ''}" data-adm-tab="${t}">${t.toUpperCase()}</button>`
+                  `<button class="admin-tab-btn ${t === activeTab ? 'active' : ''}" data-adm-tab="${t}">${TAB_NAMES[t]}</button>`
               )
               .join('')}
           </div>
           ${
             hasAddDrawer
-              ? `<button class="btn btn-primary btn-sm" id="adm-toggle-add" type="button"><i class="fa-solid fa-plus"></i> Add ${activeTab.slice(0, -1).toUpperCase()}</button>`
+              ? `<button class="btn btn-primary btn-sm" id="adm-toggle-add" type="button"><i class="fa-solid fa-plus"></i> Add ${addLabel(activeTab)}</button>`
               : ''
           }
         </div>
         <div class="admin-actions-row">
+          <button class="btn btn-primary btn-sm" id="adm-publish" type="button" title="Terbitkan agar tampil untuk semua pengunjung"><i class="fa-solid fa-cloud-arrow-up"></i> Publikasikan</button>
           <button class="btn btn-secondary btn-sm" id="adm-export-json" type="button"><i class="fa-solid fa-download"></i> Export JSON</button>
           <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
             <i class="fa-solid fa-upload"></i> Import JSON
@@ -325,7 +397,7 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
       ? `
       <div class="admin-add-card ${addDrawerOpen ? 'open' : ''}" id="admin-add-card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <strong style="font-size:15px;">Create New ${activeTab.slice(0, -1).toUpperCase()}</strong>
+          <strong style="font-size:15px;">Create New ${addLabel(activeTab)}</strong>
           <button class="btn btn-secondary btn-sm" id="adm-cancel-add" type="button">Cancel</button>
         </div>
         ${renderAddFormHTML(activeTab)}
@@ -415,72 +487,35 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
         <div class="mono" style="font-size:11px;color:var(--text-secondary);margin:14px 0 8px;">CURRENT BOARD NOTES (LOCAL STATE)</div>
         ${localHtml}
       `;
-    } else if (activeTab === 'profile') {
-      const p = state.profile;
-      inner = `
-        <div class="admin-item-row">
-          <div class="form-field">
-            <label>English Bio Summary</label>
-            <textarea class="form-control" id="adm-sum-en" rows="3">${escAttr(p.summaryEn)}</textarea>
-          </div>
-          <div class="form-field" style="margin-top:10px;">
-            <label>Indonesian Bio Summary</label>
-            <textarea class="form-control" id="adm-sum-id" rows="3">${escAttr(p.summaryId)}</textarea>
-          </div>
-          <div class="form-field" style="margin-top:10px;">
-            <label>Email</label>
-            <input class="form-control" id="adm-email" value="${escAttr(p.email)}">
-          </div>
-          <button class="btn btn-primary btn-sm" id="adm-save-profile" style="margin-top:12px;" type="button">Save Profile</button>
-        </div>
-      `;
     } else {
-      const list = state[activeTab] || [];
-      inner = list
-        .map(
-          (item, idx) => `
-        <div class="admin-item-row" id="adm-row-${escAttr(item.id)}">
-          <div class="admin-item-head">
-            <div style="flex:1;min-width:220px;">
-              <input class="form-control adm-title-input" data-idx="${idx}" value="${escAttr(item.title || item.role)}" style="font-weight:700;">
-              <div class="mono" style="font-size:11px;color:var(--text-secondary);margin-top:5px;">
-                ${item.docImage ? 'Custom documentation image active' : 'Using animated flat SVG fallback'}
-              </div>
-            </div>
-            <button class="btn btn-dark btn-sm adm-delete-btn" data-idx="${idx}" type="button" style="border-color:rgba(220,38,38,0.45);color:#fca5a5;">
-              <i class="fa-solid fa-trash"></i> Delete
-            </button>
-          </div>
-          <div class="form-field">
-            <label>Documentation Image URL or Data URI</label>
-            <input class="form-control adm-url-input" data-idx="${idx}" value="${escAttr(item.docImage || '')}" placeholder="Paste URL or upload file below">
-          </div>
-          ${
-            activeTab === 'projects'
-              ? `
-            <div class="admin-form-grid" style="margin-top:8px;">
-              <input class="form-control adm-inf-input" data-idx="${idx}" value="${escAttr(item.infographicUrl || '')}" placeholder="Infographic URL">
-              <input class="form-control adm-ppt-input" data-idx="${idx}" value="${escAttr(item.pptUrl || '')}" placeholder="Presentation URL">
-              <input class="form-control adm-rep-input" data-idx="${idx}" value="${escAttr(item.reportUrl || '')}" placeholder="Report URL">
-              <input class="form-control adm-live-input" data-idx="${idx}" value="${escAttr(item.liveUrl || '')}" placeholder="Live Dashboard URL">
-            </div>
-          `
-              : ''
-          }
-          <div class="admin-upload-row">
-            <input type="file" accept="image/*" class="adm-file-input" data-idx="${idx}">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-secondary btn-sm adm-clear-btn" data-idx="${idx}" type="button">Revert SVG</button>
-              <button class="btn btn-primary btn-sm adm-save-btn" data-idx="${idx}" type="button">Save Item</button>
-            </div>
-          </div>
-        </div>
-      `
-        )
-        .join('');
+      inner = '<div id="adx-host"></div>';
     }
 
-    adminBody.innerHTML = topBar + addDrawer + inner;
+    adminBody.innerHTML = `<div class="adx-layout">${topBar}<div class="adx-main">${addDrawer}${inner}</div></div>`;
+    const host = document.getElementById('adx-host');
+    if (host && activeTab === 'publish') {
+      mountPublisher(host, getState, (data) => {
+        setState(data);
+        savePortfolioState(data);
+        onRerender();
+      });
+    } else if (host && activeTab === 'pageText') {
+      mountPageText(host, state);
+    } else if (host) {
+      if (activeTab === 'ui') state.ui = { ...I18N.en, ...state.ui };
+      if (activeTab === 'bts' && !Array.isArray(state.bts)) state.bts = [];
+      mountEditor(host, state, activeTab, {
+        focusId,
+        fallback: resolveProjectDetails,
+        toast: (m) => showToast?.(m),
+        commit: (message) => {
+          const ok = persist(state);
+          onRerender();
+          renderBody();
+          showToast?.(ok ? message : 'Penyimpanan browser penuh. Perkecil gambar atau pakai URL.');
+        }
+      });
+    }
 
     adminBody.querySelectorAll('[data-adm-tab]').forEach((btn) => {
       btn.addEventListener('click', () => openPanel(btn.dataset.admTab));
@@ -494,6 +529,22 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
     document.getElementById('adm-cancel-add')?.addEventListener('click', () => {
       addDrawerOpen = false;
       document.getElementById('admin-add-card')?.classList.remove('open');
+    });
+
+    document.getElementById('new-bts-file')?.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      const preview = document.getElementById('new-bts-preview');
+      if (!file) return;
+      try {
+        pendingBtsPhoto = await readImage(file);
+        if (preview) {
+          preview.src = pendingBtsPhoto;
+          preview.hidden = false;
+        }
+      } catch {
+        pendingBtsPhoto = '';
+        if (showToast) showToast('Gambar tidak bisa dibaca.');
+      }
     });
 
     document.getElementById('adm-create-submit')?.addEventListener('click', () => {
@@ -561,6 +612,22 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
           animType: 'award',
           docImage: ''
         });
+      } else if (activeTab === 'bts') {
+        const title = document.getElementById('new-bts-title')?.value.trim();
+        if (!title) {
+          if (showToast) showToast('Photo title is required.');
+          return;
+        }
+        next.bts = Array.isArray(next.bts) ? next.bts : [];
+        next.bts.push({
+          id: uid,
+          year: document.getElementById('new-bts-year')?.value.trim() || "'26",
+          title,
+          subtitle: document.getElementById('new-bts-sub')?.value.trim() || '',
+          animType: 'award',
+          docImage: pendingBtsPhoto
+        });
+        pendingBtsPhoto = '';
       } else if (activeTab === 'achievements') {
         const title = document.getElementById('new-ach-title')?.value.trim();
         if (!title) return;
@@ -585,7 +652,7 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
         });
       }
 
-      savePortfolioState(next);
+      persist(next);
       setState(next);
       onRerender();
       addDrawerOpen = false;
@@ -601,7 +668,13 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
       closePanel();
     });
 
-    document.getElementById('adm-reset-btn')?.addEventListener('click', () => {
+    document.getElementById('adm-reset-btn')?.addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      if (!btn.dataset.sure) {
+        btn.dataset.sure = '1';
+        btn.textContent = 'Yakin reset semua?';
+        return;
+      }
       const fresh = resetPortfolioState();
       setState(fresh);
       onRerender();
@@ -625,9 +698,11 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
       const r = new FileReader();
       r.onload = () => {
         try {
-          const imported = JSON.parse(r.result);
+          const parsed = JSON.parse(r.result);
+          if (!Array.isArray(parsed.projects)) throw new Error('format');
+          const imported = { ...getState(), ...parsed };
           setState(imported);
-          savePortfolioState(imported);
+          persist(imported);
           onRerender();
           renderBody();
           if (showToast) showToast('JSON state imported.');
@@ -638,100 +713,7 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
       r.readAsText(file);
     });
 
-    document.getElementById('adm-save-profile')?.addEventListener('click', () => {
-      const next = getState();
-      next.profile.summaryEn = document.getElementById('adm-sum-en').value;
-      next.profile.summaryId = document.getElementById('adm-sum-id').value;
-      next.profile.email = document.getElementById('adm-email').value;
-      savePortfolioState(next);
-      onRerender();
-      if (showToast) showToast('Profile saved.');
-    });
-
-    adminBody.querySelectorAll('.adm-delete-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (btn.dataset.confirm !== 'yes') {
-          btn.dataset.confirm = 'yes';
-          btn.innerHTML = '<i class="fa-solid fa-check"></i> Confirm Delete';
-          btn.style.background = '#dc2626';
-          btn.style.color = '#ffffff';
-          setTimeout(() => {
-            if (btn.isConnected && btn.dataset.confirm === 'yes') {
-              btn.dataset.confirm = '';
-              btn.innerHTML = '<i class="fa-solid fa-trash"></i> Delete';
-              btn.style.background = '';
-              btn.style.color = '#fca5a5';
-            }
-          }, 2600);
-          return;
-        }
-        const idx = Number(btn.dataset.idx);
-        const next = getState();
-        next[activeTab].splice(idx, 1);
-        savePortfolioState(next);
-        setState(next);
-        onRerender();
-        renderBody();
-        if (showToast) showToast('Item deleted.');
-      });
-    });
-
-    adminBody.querySelectorAll('.adm-file-input').forEach((input) => {
-      input.addEventListener('change', async (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const idx = Number(input.dataset.idx);
-        const compressed = await compressImageToDataUrl(file);
-        const next = getState();
-        next[activeTab][idx].docImage = compressed;
-        savePortfolioState(next);
-        onRerender();
-        renderBody();
-        if (showToast) showToast('Documentation image uploaded.');
-      });
-    });
-
-    adminBody.querySelectorAll('.adm-clear-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.idx);
-        const next = getState();
-        next[activeTab][idx].docImage = '';
-        savePortfolioState(next);
-        onRerender();
-        renderBody();
-      });
-    });
-
-    adminBody.querySelectorAll('.adm-save-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.idx);
-        const next = getState();
-        const titleIn = adminBody.querySelector(`.adm-title-input[data-idx="${idx}"]`);
-        const urlIn = adminBody.querySelector(`.adm-url-input[data-idx="${idx}"]`);
-        if (titleIn && titleIn.value.trim()) {
-          if (activeTab === 'experiences') next[activeTab][idx].role = titleIn.value.trim();
-          else next[activeTab][idx].title = titleIn.value.trim();
-        }
-        next[activeTab][idx].docImage = urlIn ? urlIn.value.trim() : '';
-        if (activeTab === 'projects') {
-          const inf = adminBody.querySelector(`.adm-inf-input[data-idx="${idx}"]`);
-          const ppt = adminBody.querySelector(`.adm-ppt-input[data-idx="${idx}"]`);
-          const rep = adminBody.querySelector(`.adm-rep-input[data-idx="${idx}"]`);
-          const live = adminBody.querySelector(`.adm-live-input[data-idx="${idx}"]`);
-          next[activeTab][idx].infographicUrl = inf ? inf.value.trim() : '';
-          next[activeTab][idx].pptUrl = ppt ? ppt.value.trim() : '';
-          next[activeTab][idx].reportUrl = rep ? rep.value.trim() : '';
-          next[activeTab][idx].liveUrl = live ? live.value.trim() : '';
-        }
-        savePortfolioState(next);
-        onRerender();
-        if (showToast) showToast('Item saved.');
-      });
-    });
-
-    if (focusId) {
-      document.getElementById(`adm-row-${focusId}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
+    document.getElementById('adm-publish')?.addEventListener('click', () => openPanel('publish'));
 
     document.getElementById('adm-fb-refresh')?.addEventListener('click', () => loadFirebaseModeration());
 
@@ -773,7 +755,7 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
                 initials: cleanPayload.name.slice(0, 2).toUpperCase()
               }
             ];
-            savePortfolioState(next);
+            persist(next);
             setState(next);
             onRerender();
           }
@@ -818,7 +800,7 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
             next.testimonials = (next.testimonials || []).filter(
               (t) => !(String(t.name || '').toLowerCase() === String(item.name || '').toLowerCase() && t.text === item.text)
             );
-            savePortfolioState(next);
+            persist(next);
             setState(next);
             onRerender();
           }
@@ -845,7 +827,7 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
           text: textVal,
           initials: nameVal.slice(0, 2).toUpperCase()
         };
-        savePortfolioState(next);
+        persist(next);
         setState(next);
         onRerender();
         if (showToast) showToast('Sticky note updated.');
@@ -857,7 +839,7 @@ export function initSecretAdmin(getState, setState, onRerender, showToast) {
         const idx = Number(btn.dataset.idx);
         const next = getState();
         next.testimonials.splice(idx, 1);
-        savePortfolioState(next);
+        persist(next);
         setState(next);
         onRerender();
         renderBody();

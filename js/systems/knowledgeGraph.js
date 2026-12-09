@@ -131,8 +131,16 @@ export function initKnowledgeGraph(state) {
     initPositions();
   });
 
+  let kgVisible = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      kgVisible = entries.some((e) => e.isIntersecting);
+    }, { rootMargin: '120px' }).observe(canvas);
+  }
+
   function tick() {
     requestAnimationFrame(tick);
+    if (!kgVisible) return;
     const w = canvas.width;
     const h = canvas.height;
     const cx = w / 2;

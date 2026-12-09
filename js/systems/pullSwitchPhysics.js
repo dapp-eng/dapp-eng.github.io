@@ -126,9 +126,16 @@ export function initPullSwitchPhysics(onToggle) {
     }
   }
 
+  let onScreen = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      onScreen = entries.some((e) => e.isIntersecting);
+    }, { rootMargin: '80px' }).observe(container);
+  }
+
   function step() {
     requestAnimationFrame(step);
-    if (isDragging) return;
+    if (isDragging || !onScreen) return;
     idleTick += 0.03;
     const idleX = Math.sin(idleTick) * 1.4;
     const springK = 0.24;

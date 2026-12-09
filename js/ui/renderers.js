@@ -1,12 +1,16 @@
 import { createFlatAnimationSVG } from '../systems/flatIllustrations.js';
-import { I18N } from './i18n.js?v=13';
+import { I18N } from './i18n.js?v=91024';
+import { resolveProjectDetails } from '../data/projectDetails.js?v=91024';
+
+import { mountPolaroidLine } from './polaroidLine.js?v=91024';
+import { mountHighlights } from './highlightsRoom.js?v=91024';
 
 let radarInstance = null;
-let clipIndex = 0;
-let autoTourTimer = null;
-let autoTourActive = true;
+let spotIndex = 0;
 let testiPage = 0;
 let testiSynced = false;
+let openProjectId;
+let lastProjectFilterKey = '';
 
 function esc(str) {
   return String(str || '')
@@ -86,6 +90,7 @@ export function renderHero(state, lang) {
 
 export function renderAboutAndPartners(state, lang) {
   const p = state.profile;
+  const dict = I18N[lang] || I18N.en;
   const narrativeEl = document.getElementById('about-narrative');
   const statsGrid = document.getElementById('stats-highlight-grid');
   const partnersGrid = document.getElementById('partners-grid');
@@ -99,10 +104,17 @@ export function renderAboutAndPartners(state, lang) {
     const mainSum = lang === 'id' ? p.summaryId : p.summaryEn;
     const extSum = lang === 'id' ? p.aboutExtendedId : p.aboutExtendedEn;
     narrativeEl.innerHTML = `
-      <p>${esc(mainSum)}</p>
-      <p>${esc(extSum)}</p>
-      <div class="course-pills">
-        ${p.courses.map((c) => `<span class="course-pill">${esc(c)}</span>`).join('')}
+      <div class="bio-head">
+        <span class="bio-kicker"><i class="fa-solid fa-feather-pointed"></i> ${esc(dict.aboutCardKicker)}</span>
+        <span class="bio-stamp">UNESA · DATA SCIENCE</span>
+      </div>
+      <p class="bio-lead">${esc(mainSum)}</p>
+      <p class="bio-body">${esc(extSum)}</p>
+      <div class="bio-focus">
+        <span class="bio-focus-label">${esc(dict.aboutFocusLabel)}</span>
+        <div class="course-pills">
+          ${p.courses.map((c) => `<span class="course-pill">${esc(c)}</span>`).join('')}
+        </div>
       </div>
     `;
   }
@@ -114,7 +126,7 @@ export function renderAboutAndPartners(state, lang) {
       <div class="stat-hero-card stat-span-${s.span}">
         <div>
           <div class="stat-icon-box"><i class="${s.icon}"></i></div>
-          <div class="stat-big-num">${esc(s.value)}<span class="stat-accent">${esc(s.suffix)}</span></div>
+          <div class="stat-big-num" data-count-val="${esc(s.value)}">${esc(s.value)}<span class="stat-accent">${esc(s.suffix)}</span></div>
           <div class="stat-label-text">${esc(lang === 'id' ? s.labelId : s.labelEn)}</div>
         </div>
         ${
@@ -198,33 +210,86 @@ export function renderSkillsAndMarquee(state) {
   }
 
   const radarCanvas = document.getElementById('skills-radar-canvas');
+  const radarSide = document.getElementById('radar-side');
+  const axes = state.radarAxes || [];
+  if (radarSide) {
+    const avg = axes.length ? axes.reduce((sum, a) => sum + Number(a.value || 0), 0) / axes.length : 0;
+    radarSide.innerHTML = `
+      <div class="radar-avg">
+        <span>${esc((state.ui && state.ui.radarAvg) || I18N.en.radarAvg)}</span>
+        <strong>${avg.toFixed(1)}<small>/ 100</small></strong>
+      </div>
+      ${axes
+        .map(
+          (a) => `
+        <div class="radar-row">
+          <span class="radar-name">${esc(a.label)}</span>
+          <span class="radar-val">${esc(a.value)}</span>
+          <div class="radar-bar"><i style="width:${Math.max(0, Math.min(100, Number(a.value) || 0))}%"></i></div>
+        </div>`
+        )
+        .join('')}
+    `;
+  }
   if (radarCanvas && typeof Chart !== 'undefined') {
     if (radarInstance) radarInstance.destroy();
     radarInstance = new Chart(radarCanvas, {
       type: 'radar',
       data: {
-        labels: state.radarAxes.map((a) => a.label),
+        labels: axes.map((a) => a.label),
         datasets: [
           {
             label: 'Proficiency',
-            data: state.radarAxes.map((a) => a.value),
-            backgroundColor: 'rgba(29, 111, 232, 0.18)',
+            data: axes.map((a) => a.value),
+            backgroundColor: (ctx) => {
+              const r = ctx.chart.scales && ctx.chart.scales.r;
+              if (!r || ![r.xCenter, r.yCenter, r.drawingArea].every(Number.isFinite) || r.drawingArea <= 0) {
+                return 'rgba(29, 111, 232, 0.18)';
+              }
+              const g = ctx.chart.ctx.createRadialGradient(r.xCenter, r.yCenter, 0, r.xCenter, r.yCenter, r.drawingArea);
+              g.addColorStop(0, 'rgba(14, 165, 233, 0.34)');
+              g.addColorStop(1, 'rgba(29, 111, 232, 0.12)');
+              return g;
+            },
             borderColor: '#1d6fe8',
-            pointBackgroundColor: '#0ea5e9',
-            borderWidth: 2.5
+            borderWidth: 2,
+            borderJoinStyle: 'round',
+            pointBackgroundColor: '#ffffff',
+            pointBorderColor: '#1d6fe8',
+            pointBorderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6
           }
         ]
       },
       options: {
+        layout: { padding: 4 },
         scales: {
           r: {
             min: 50,
             max: 100,
-            ticks: { display: false },
-            grid: { color: 'rgba(148, 163, 184, 0.25)' }
+            ticks: { display: false, stepSize: 10 },
+            grid: { color: 'rgba(100, 130, 170, 0.26)', lineWidth: 1 },
+            angleLines: { color: 'rgba(100, 130, 170, 0.26)', borderDash: [3, 4] },
+            pointLabels: {
+              color: '#64748b',
+              padding: 7,
+              font: { family: "'JetBrains Mono', monospace", size: 10.5, weight: '600' }
+            }
           }
         },
-        plugins: { legend: { display: false } }
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            displayColors: false,
+            backgroundColor: '#0b192e',
+            padding: 10,
+            cornerRadius: 10,
+            titleFont: { family: "'JetBrains Mono', monospace", size: 11 },
+            bodyFont: { family: "'JetBrains Mono', monospace", size: 12, weight: '700' },
+            callbacks: { label: (c) => `${c.raw} / 100` }
+          }
+        }
       }
     });
   }
@@ -266,12 +331,21 @@ export function renderProjects(
   const isCollapsedAll = filter === 'all' && !q && !showAllProjects && filtered.length > 3;
   const visibleList = isCollapsedAll ? filtered.slice(0, 3) : filtered;
 
+  const filterKey = `${filter}|${q}`;
+  if (filterKey !== lastProjectFilterKey) {
+    lastProjectFilterKey = filterKey;
+    openProjectId = undefined;
+  }
+  if (openProjectId === undefined || (openProjectId !== null && !visibleList.some((p) => p.id === openProjectId))) {
+    openProjectId = visibleList[0]?.id ?? null;
+  }
+
   grid.innerHTML = visibleList
     .map(
       (p) => `
-    <article class="proj-kpi-card" data-proj-id="${p.id}" data-category="${esc(p.category)}">
+    <article class="proj-kpi-card${p.id === openProjectId ? ' expanded' : ''}" data-proj-id="${p.id}" data-category="${esc(p.category)}" style="--proj-i:${visibleList.indexOf(p)};">
       <div class="proj-kpi-top">
-        <div>
+        <div class="proj-kpi-head" role="button" tabindex="0" aria-label="Toggle project details">
           <div class="proj-kicker">${esc(p.context)} · ${esc(p.period)}</div>
           <h3 class="proj-title">${esc(p.title)}</h3>
           <div class="proj-stack-row">
@@ -285,7 +359,7 @@ export function renderProjects(
           <div class="proj-thumb-box" data-open-media="${p.id}">
             ${renderMediaThumb(p, 'ml')}
           </div>
-          <button class="proj-expand-btn" type="button" aria-label="Expand Project Details">
+          <button class="proj-expand-btn" type="button" aria-label="Expand Project Details" aria-expanded="${p.id === openProjectId ? 'true' : 'false'}">
             <i class="fa-solid fa-chevron-down"></i>
           </button>
         </div>
@@ -293,10 +367,11 @@ export function renderProjects(
 
       <div class="proj-metrics-grid">
         ${(p.metrics || [])
+          .filter((m) => m.val || m.label)
           .map(
             (m) => `
           <div class="proj-metric-box">
-            <div class="proj-metric-val">${esc(m.val)}</div>
+            <div class="proj-metric-val" data-count-val="${esc(m.val)}">${esc(m.val)}</div>
             <div class="proj-metric-lbl">${esc(m.label)}</div>
             <div class="proj-metric-sub">${esc(m.sub)}</div>
           </div>
@@ -305,8 +380,59 @@ export function renderProjects(
           .join('')}
       </div>
 
-      <div class="proj-detail-drawer">
-        <p style="color:#cbdcf2;font-size:14.5px;line-height:1.6;">${esc(p.desc)}</p>
+      <div class="proj-drawer-wrap"><div class="proj-drawer-clip"><div class="proj-detail-drawer">
+        ${(() => {
+          const det = resolveProjectDetails(p);
+          const steps = det.workflow || [];
+          const centeredCls = steps.length < 6 ? 'is-centered' : '';
+          const wfHtml = steps
+            .map(
+              (st, idx) => `
+            ${idx > 0 ? '<span class="wf-step-arrow" aria-hidden="true"></span>' : ''}
+            <div class="wf-step-item" style="--step-idx:${idx};">
+              <span class="wf-step-node">${idx + 1}</span>
+              <div>
+                <div class="wf-step-title">${esc(st.title)}</div>
+                <div class="wf-step-desc">${esc(st.desc)}</div>
+              </div>
+            </div>
+          `
+            )
+            .join('');
+          const skillsHtml = (det.skills || [])
+            .map((sk) => `<span class="wf-skill-chip">${esc(sk)}</span>`)
+            .join('');
+          const tc = det.techCategories || {};
+          return `
+            <div class="proj-overview-block">
+              <span class="proj-drawer-kicker"><i class="fa-solid fa-layer-group"></i> PROJECT OVERVIEW</span>
+              <p class="proj-overview-text">${esc(det.overview)}</p>
+            </div>
+            <div class="proj-workflow-card">
+              <span class="proj-drawer-kicker"><i class="fa-solid fa-diagram-next"></i> WORKFLOW</span>
+              <div class="proj-workflow-track ${centeredCls}">${wfHtml}</div>
+            </div>
+            <div class="proj-skills-band">
+              <span class="proj-drawer-kicker"><i class="fa-solid fa-sparkles"></i> SKILLS DEMONSTRATED</span>
+              <div class="proj-skills-chips">${skillsHtml}</div>
+            </div>
+            <div class="proj-drawer-kicker"><i class="fa-solid fa-cubes"></i> FULL TECH STACK</div>
+            <div class="proj-stack-matrix">
+              <div class="proj-stack-col">
+                <div class="proj-stack-col-head">Languages</div>
+                <div class="proj-stack-col-tags">${(tc.languages || []).map((t) => `<span class="stack-badge">${esc(t)}</span>`).join('')}</div>
+              </div>
+              <div class="proj-stack-col">
+                <div class="proj-stack-col-head">Libraries &amp; Frameworks</div>
+                <div class="proj-stack-col-tags">${(tc.libraries || []).map((t) => `<span class="stack-badge">${esc(t)}</span>`).join('')}</div>
+              </div>
+              <div class="proj-stack-col">
+                <div class="proj-stack-col-head">Algorithms &amp; Methods</div>
+                <div class="proj-stack-col-tags">${(tc.methods || []).map((t) => `<span class="stack-badge">${esc(t)}</span>`).join('')}</div>
+              </div>
+            </div>
+          `;
+        })()}
         <div class="proj-action-row">
           ${
             p.liveUrl
@@ -325,7 +451,7 @@ export function renderProjects(
             <i class="fa-solid fa-pen"></i> ${esc(dict.editImgBtn)}
           </button>
         </div>
-      </div>
+      </div></div></div>
     </article>
   `
     )
@@ -347,9 +473,53 @@ export function renderProjects(
     }
   }
 
-  grid.querySelectorAll('.proj-expand-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      btn.closest('.proj-kpi-card')?.classList.toggle('expanded');
+  function setProjectExpanded(card, open) {
+    card.classList.toggle('expanded', open);
+    card.querySelector('.proj-expand-btn')?.setAttribute('aria-expanded', open ? 'true' : 'false');
+    const drawer = card.querySelector('.proj-drawer-wrap');
+    if (drawer) {
+      if (open) drawer.removeAttribute('inert');
+      else drawer.setAttribute('inert', '');
+    }
+  }
+
+  function anchorCardDuringTransition(card) {
+    const topBefore = card.getBoundingClientRect().top;
+    const startedAt = performance.now();
+    function step() {
+      const delta = card.getBoundingClientRect().top - topBefore;
+      if (Math.abs(delta) > 0.5) {
+        window.dispatchEvent(new CustomEvent('portfolio:scroll-by', { detail: { dy: delta } }));
+      }
+      if (performance.now() - startedAt < 760) requestAnimationFrame(step);
+      else if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+    }
+    requestAnimationFrame(step);
+  }
+
+  function toggleProject(card) {
+    const willOpen = !card.classList.contains('expanded');
+    if (willOpen) anchorCardDuringTransition(card);
+    grid.querySelectorAll('.proj-kpi-card.expanded').forEach((other) => {
+      if (other !== card) setProjectExpanded(other, false);
+    });
+    setProjectExpanded(card, willOpen);
+    openProjectId = willOpen ? card.dataset.projId : null;
+  }
+
+  grid.querySelectorAll('.proj-kpi-card').forEach((card) => {
+    setProjectExpanded(card, card.classList.contains('expanded'));
+    card.querySelector('.proj-expand-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleProject(card);
+    });
+    const head = card.querySelector('.proj-kpi-head');
+    head?.addEventListener('click', () => toggleProject(card));
+    head?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleProject(card);
+      }
     });
   });
 
@@ -371,125 +541,16 @@ export function renderProjects(
 export function renderPhotoClipsDeck(state, onOpenMedia, lang = 'en') {
   const dict = I18N[lang] || I18N.en;
   const stage = document.getElementById('clips-room-stage');
-  const titleEl = document.getElementById('clips-tour-title');
-  const toggleBtn = document.getElementById('clips-autotour-btn');
-  if (!stage || !state.clips || state.clips.length === 0) return;
-
-  const clips = state.clips;
-
-  function layoutCards() {
-    const cards = stage.querySelectorAll('.clip-3d-card');
-    cards.forEach((card, idx) => {
-      const offset = (idx - clipIndex + clips.length) % clips.length;
-      if (offset === 0) {
-        card.style.transform = 'translate3d(0px, 0px, 0px) rotate(0deg) scale(1)';
-        card.style.opacity = '1';
-        card.style.zIndex = '10';
-        card.style.filter = 'none';
-      } else if (offset === 1) {
-        card.style.transform = 'translate3d(240px, -18px, -140px) rotate(4deg) scale(0.84)';
-        card.style.opacity = '0.88';
-        card.style.zIndex = '7';
-        card.style.filter = 'brightness(0.95)';
-      } else if (offset === clips.length - 1) {
-        card.style.transform = 'translate3d(-240px, -18px, -140px) rotate(-4deg) scale(0.84)';
-        card.style.opacity = '0.88';
-        card.style.zIndex = '7';
-        card.style.filter = 'brightness(0.95)';
-      } else {
-        card.style.transform = 'translate3d(0px, -42px, -320px) scale(0.68)';
-        card.style.opacity = '0.35';
-        card.style.zIndex = '2';
-        card.style.filter = 'blur(1px)';
-      }
-    });
-    if (titleEl && clips[clipIndex]) {
-      titleEl.textContent = clips[clipIndex].title;
-    }
-  }
-
-  stage.innerHTML =
-    `<div class="clips-wireframe-box"></div>` +
-    clips
-      .map(
-        (c, idx) => `
-      <div class="clip-3d-card" data-clip-idx="${idx}">
-        <div class="clip-pin-dot"></div>
-        <div class="clip-photo-frame">
-          ${renderMediaThumb(c, 'award')}
-          <span class="clip-year-pill">${esc(c.year)}</span>
-        </div>
-        <div class="clip-card-body">
-          <h3>${esc(c.title)}</h3>
-          <p>${esc(c.subtitle)}</p>
-          <button class="btn btn-dark btn-sm" type="button" data-clip-detail="${c.id}">${esc(dict.seeDetailsBtn)} <i class="fa-solid fa-arrow-right"></i></button>
-        </div>
-      </div>
-    `
-      )
-      .join('');
-
-  layoutCards();
-
-  stage.querySelectorAll('[data-clip-detail]').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const item = clips.find((x) => x.id === btn.dataset.clipDetail);
-      if (item && onOpenMedia) {
-        onOpenMedia({
-          title: item.title,
-          desc: item.subtitle,
-          docImage: item.docImage,
-          animType: item.animType
-        });
-      }
-    });
+  if (!stage || !state.clips?.length) return;
+  mountHighlights({
+    clips: state.clips,
+    stage,
+    thumb: (c) => renderMediaThumb(c, 'award'),
+    esc,
+    seeLabel: dict.seeDetailsBtn,
+    autoLabel: dict.autoTourLabel,
+    onOpen: (c) => onOpenMedia?.({ title: c.title, desc: c.subtitle, docImage: c.docImage, animType: c.animType })
   });
-
-  stage.querySelectorAll('.clip-3d-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      clipIndex = Number(card.dataset.clipIdx);
-      layoutCards();
-    });
-  });
-
-  const prevBtn = document.getElementById('clips-prev-btn');
-  const nextBtn = document.getElementById('clips-next-btn');
-  if (prevBtn) {
-    prevBtn.onclick = () => {
-      clipIndex = (clipIndex - 1 + clips.length) % clips.length;
-      layoutCards();
-    };
-  }
-  if (nextBtn) {
-    nextBtn.onclick = () => {
-      clipIndex = (clipIndex + 1) % clips.length;
-      layoutCards();
-    };
-  }
-
-  function startTour() {
-    clearInterval(autoTourTimer);
-    if (autoTourActive) {
-      autoTourTimer = setInterval(() => {
-        clipIndex = (clipIndex + 1) % clips.length;
-        layoutCards();
-      }, 3600);
-    }
-    if (toggleBtn) {
-      toggleBtn.innerHTML = autoTourActive
-        ? `<i class="fa-solid fa-pause"></i> ${esc(dict.autoTourLabel)}`
-        : `<i class="fa-solid fa-play"></i> ${esc(dict.autoTourLabel)}`;
-    }
-  }
-
-  if (toggleBtn) {
-    toggleBtn.onclick = () => {
-      autoTourActive = !autoTourActive;
-      startTour();
-    };
-  }
-  startTour();
 }
 
 export function renderExperienceTimeline(state, onOpenMedia, lang = 'en', onInitMilestone = null) {
@@ -531,6 +592,7 @@ export function renderExperienceTimeline(state, onOpenMedia, lang = 'en', onInit
     .join('');
 
   container.innerHTML = `
+    <span class="timeline-progress-beam" id="timeline-progress-beam" aria-hidden="true"></span>
     <canvas class="exp-trail-canvas" id="exp-trail-canvas" aria-hidden="true"></canvas>
     <div class="exp-shooting-star" id="exp-shooting-star" aria-hidden="true">
       <canvas id="exp-milestone-canvas" width="96" height="96"></canvas>
@@ -566,7 +628,13 @@ export function renderExperienceTimeline(state, onOpenMedia, lang = 'en', onInit
 export function renderCertificatesAndPub(state, onOpenMedia, lang = 'en') {
   const dict = I18N[lang] || I18N.en;
   const spotEl = document.getElementById('cert-spotlight-row');
-  const gridEl = document.getElementById('certs-4col-grid');
+  const spotPrevBtn = document.getElementById('cert-spot-prev');
+  const spotNextBtn = document.getElementById('cert-spot-next');
+  const wallWrap = document.getElementById('cert-wall-wrap');
+  const topRowEl = document.getElementById('cert-stream-top');
+  const bottomRowEl = document.getElementById('cert-stream-bottom');
+  const inspectorEl = document.getElementById('cert-inspector-panel');
+  const btsGridEl = document.getElementById('bts-photo-grid');
   const pubEl = document.getElementById('publication-card');
 
   const combined = [
@@ -574,6 +642,8 @@ export function renderCertificatesAndPub(state, onOpenMedia, lang = 'en') {
       id: a.id,
       title: a.title,
       issuer: `${a.issuer} · ${a.year}`,
+      year: a.year,
+      category: 'National Honor',
       desc: a.desc,
       docImage: a.docImage,
       animType: a.animType
@@ -582,56 +652,166 @@ export function renderCertificatesAndPub(state, onOpenMedia, lang = 'en') {
       id: c.id,
       title: c.title,
       issuer: c.issuer,
-      desc: `Verified credential issued by ${c.issuer}.`,
+      year: 'Verified',
+      category: 'Industry Certification',
+      desc: `Verified technical credential issued by ${c.issuer}.`,
       docImage: c.docImage,
       animType: c.animType
     }))
   ];
 
-  if (spotEl && combined.length >= 3) {
-    const [mainAch, leftAch, rightAch] = [combined[0], combined[1], combined[2]];
+  function renderSpotlightTriple() {
+    if (!spotEl || combined.length < 3) return;
+    const len = combined.length;
+    spotIndex = ((spotIndex % len) + len) % len;
+    const leftIdx = (spotIndex - 1 + len) % len;
+    const rightIdx = (spotIndex + 1) % len;
+    const mainAch = combined[spotIndex];
+    const leftAch = combined[leftIdx];
+    const rightAch = combined[rightIdx];
+
     spotEl.innerHTML = `
-      <div class="spotlight-side-card" data-cert-idx="1">
+      <div class="spotlight-side-card" data-spot-action="prev">
         ${renderMediaThumb(leftAch, 'vision')}
       </div>
-      <div class="spotlight-center-card" data-cert-idx="0">
+      <div class="spotlight-center-card" data-spot-action="open">
         <div class="spotlight-center-frame">
           ${renderMediaThumb(mainAch, 'award')}
         </div>
         <div class="spotlight-caption"><i class="fa-solid fa-trophy" style="color:var(--accent-amber);"></i> ${esc(mainAch.title)}</div>
       </div>
-      <div class="spotlight-side-card right" data-cert-idx="2">
+      <div class="spotlight-side-card right" data-spot-action="next">
         ${renderMediaThumb(rightAch, 'ml')}
       </div>
     `;
-    spotEl.querySelectorAll('[data-cert-idx]').forEach((el) => {
+
+    spotEl.querySelectorAll('[data-spot-action]').forEach((el) => {
       el.addEventListener('click', () => {
-        const item = combined[Number(el.dataset.certIdx)];
-        if (item && onOpenMedia) onOpenMedia(item);
+        const act = el.dataset.spotAction;
+        if (act === 'prev') {
+          spotIndex = leftIdx;
+          renderSpotlightTriple();
+        } else if (act === 'next') {
+          spotIndex = rightIdx;
+          renderSpotlightTriple();
+        } else if (act === 'open' && onOpenMedia) {
+          onOpenMedia(mainAch);
+        }
       });
     });
   }
 
-  if (gridEl) {
-    gridEl.innerHTML = combined
-      .slice(1)
+  if (spotEl && combined.length >= 3) {
+    renderSpotlightTriple();
+    if (spotPrevBtn) {
+      spotPrevBtn.onclick = () => {
+        spotIndex = (spotIndex - 1 + combined.length) % combined.length;
+        renderSpotlightTriple();
+      };
+    }
+    if (spotNextBtn) {
+      spotNextBtn.onclick = () => {
+        spotIndex = (spotIndex + 1) % combined.length;
+        renderSpotlightTriple();
+      };
+    }
+    let swipeStartX = null;
+    spotEl.onpointerdown = (e) => {
+      swipeStartX = e.clientX;
+    };
+    spotEl.onpointerup = (e) => {
+      if (swipeStartX === null) return;
+      const dx = e.clientX - swipeStartX;
+      swipeStartX = null;
+      if (Math.abs(dx) > 36) {
+        spotIndex = dx > 0 ? (spotIndex - 1 + combined.length) % combined.length : (spotIndex + 1) % combined.length;
+        renderSpotlightTriple();
+      }
+    };
+  }
+
+  function buildCertStreamHTML(items) {
+    const doubled = [...items, ...items];
+    return doubled
       .map(
-        (c, idx) => `
-      <div class="cert-thumb-card" data-grid-cert="${idx + 1}">
-        <div class="cert-thumb-media">
+        (c) => `
+      <div class="cert-wall-card" data-cert-id="${esc(c.id)}">
+        <div class="cert-wall-media">
           ${renderMediaThumb(c, 'award')}
         </div>
-        <div class="cert-thumb-title">${esc(c.title)}</div>
-        <div class="cert-thumb-issuer">${esc(c.issuer)}</div>
+        <div class="cert-wall-title">${esc(c.title)}</div>
+        <div class="cert-wall-issuer">${esc(c.issuer)}</div>
       </div>
     `
       )
       .join('');
-    gridEl.querySelectorAll('[data-grid-cert]').forEach((el) => {
-      el.addEventListener('click', () => {
-        const item = combined[Number(el.dataset.gridCert)];
-        if (item && onOpenMedia) onOpenMedia(item);
+  }
+
+  if (topRowEl && bottomRowEl && combined.length > 0) {
+    const mid = Math.ceil(combined.length / 2);
+    const rowA = combined.slice(0, mid);
+    const rowB = combined.slice(mid).length ? combined.slice(mid) : combined;
+    topRowEl.innerHTML = buildCertStreamHTML(rowA);
+    bottomRowEl.innerHTML = buildCertStreamHTML(rowB);
+
+    const openInspector = (item) => {
+      if (!wallWrap || !inspectorEl) return;
+      wallWrap.classList.add('is-paused');
+      wallWrap.querySelectorAll('.cert-wall-card').forEach((el) => {
+        el.classList.toggle('is-selected', el.dataset.certId === item.id);
       });
+      inspectorEl.classList.add('open');
+      inspectorEl.innerHTML = `
+        <div class="cert-insp-thumb">${renderMediaThumb(item, 'award')}</div>
+        <div>
+          <span class="mono" style="font-size:11px;color:var(--accent-primary);letter-spacing:0.08em;">${esc(item.category)} · ${esc(item.year)}</span>
+          <h4 style="font-size:19px;font-weight:700;margin:4px 0 6px;">${esc(item.title)}</h4>
+          <div class="mono" style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">${esc(item.issuer)}</div>
+          <p style="font-size:14px;line-height:1.6;color:var(--text-primary);margin-bottom:14px;">${esc(item.desc)}</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="cert-insp-zoom" type="button"><i class="fa-solid fa-expand"></i> Full Preview</button>
+            <button class="btn btn-secondary btn-sm" id="cert-insp-resume" type="button"><i class="fa-solid fa-play"></i> Resume Motion</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('cert-insp-zoom')?.addEventListener('click', () => {
+        if (onOpenMedia) onOpenMedia(item);
+      });
+      document.getElementById('cert-insp-resume')?.addEventListener('click', () => {
+        wallWrap.classList.remove('is-paused');
+        wallWrap.querySelectorAll('.cert-wall-card').forEach((el) => el.classList.remove('is-selected'));
+        inspectorEl.classList.remove('open');
+        inspectorEl.innerHTML = '';
+      });
+    };
+
+    wallWrap?.querySelectorAll('.cert-wall-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const item = combined.find((x) => x.id === card.dataset.certId);
+        if (!item) return;
+        if (card.classList.contains('is-selected') && wallWrap.classList.contains('is-paused')) {
+          wallWrap.classList.remove('is-paused');
+          wallWrap.querySelectorAll('.cert-wall-card').forEach((el) => el.classList.remove('is-selected'));
+          inspectorEl?.classList.remove('open');
+          if (inspectorEl) inspectorEl.innerHTML = '';
+        } else {
+          openInspector(item);
+        }
+      });
+    });
+  }
+
+  if (btsGridEl) {
+    mountPolaroidLine({
+      items: Array.isArray(state.bts) ? state.bts : (state.clips || []).slice(0, 4),
+      wall: btsGridEl,
+      thumb: (c) => renderMediaThumb(c, 'award'),
+      onOpen: (item) => onOpenMedia?.({
+        title: `Behind the Scenes · ${item.title}`,
+        desc: item.subtitle,
+        docImage: item.docImage,
+        animType: item.animType
+      })
     });
   }
 
@@ -662,9 +842,9 @@ export function renderCertificatesAndPub(state, onOpenMedia, lang = 'en') {
           <h3 style="font-size:22px;font-weight:700;line-height:1.25;">${esc(pub.title)}</h3>
           <p class="mono" style="font-size:12px;color:var(--text-secondary);">${esc(pub.citation)}</p>
           <div class="pub-metrics-strip">
-            <div class="pub-mini-stat"><strong>4,424</strong><span>${esc(dict.pubStatRecords)}</span></div>
-            <div class="pub-mini-stat"><strong>69.81%</strong><span>${esc(dict.pubStatLogistic)}</span></div>
-            <div class="pub-mini-stat"><strong>55.67%</strong><span>${esc(dict.pubStatDiscrim)}</span></div>
+            <div class="pub-mini-stat"><strong data-count-val="4,424">4,424</strong><span>${esc(dict.pubStatRecords)}</span></div>
+            <div class="pub-mini-stat"><strong data-count-val="69.81%">69.81%</strong><span>${esc(dict.pubStatLogistic)}</span></div>
+            <div class="pub-mini-stat"><strong data-count-val="55.67%">55.67%</strong><span>${esc(dict.pubStatDiscrim)}</span></div>
           </div>
           <ul style="padding-left:18px;font-size:14px;color:var(--text-secondary);display:grid;gap:6px;">
             ${pub.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}

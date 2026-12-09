@@ -1,15 +1,20 @@
-import { loadPortfolioState, savePortfolioState } from './data/defaultState.js?v=17';
-import { initTimeLighting } from './systems/timeLighting.js?v=10';
-import { initWorkbenchScene } from './three/workbenchScene.js?v=7';
-import { initContactPenScene } from './three/contactPenScene.js?v=6';
-import { initPullSwitchPhysics } from './systems/pullSwitchPhysics.js?v=3';
-import { initLanyardPhysics } from './systems/lanyardPhysics.js';
-import { initKnowledgeGraph } from './systems/knowledgeGraph.js';
-import { loadGitHubOtherProjects, renderGitHubReposList } from './systems/githubLoader.js?v=19';
-import { initMiniGamesHub } from './games/miniGames.js?v=6';
-import { initMotionAndScroll } from './animations/motionController.js?v=18';
-import { initSecretAdmin } from './ui/adminSystem.js?v=20';
-import { initExpMilestoneScene, initSlateCursorAndParticles } from './three/effectsScene.js?v=19';
+import { loadPortfolioState, savePortfolioState } from './data/defaultState.js?v=91024';
+import { initTimeLighting } from './systems/timeLighting.js?v=91024';
+import { initIdQuote } from './ui/idQuote.js';
+import { initWorkbenchScene } from './three/workbenchScene.js?v=91024';
+import { initContactPenScene } from './three/contactPenScene.js?v=91024';
+import { initPullSwitchPhysics } from './systems/pullSwitchPhysics.js?v=91024';
+import { initLanyardPhysics } from './systems/lanyardPhysics.js?v=91024';
+import { initKnowledgeGraph } from './systems/knowledgeGraph.js?v=91024';
+import { loadGitHubOtherProjects, renderGitHubReposList } from './systems/githubLoader.js?v=91024';
+import { initMiniGamesHub } from './games/miniGames.js?v=91024';
+import { initMotionAndScroll } from './animations/motionController.js?v=91024';
+import { initSecretAdmin } from './ui/adminSystem.js?v=91024';
+import {
+  initExpMilestoneScene,
+  initSlateCursorAndParticles,
+  initAmbientBackgrounds
+} from './three/effectsScene.js?v=91024';
 import {
   renderStaticTranslations,
   renderHero,
@@ -22,9 +27,42 @@ import {
   renderTestimonials,
   renderContactSection,
   createMediaModalController
-} from './ui/renderers.js?v=20';
+} from './ui/renderers.js?v=91024';
 
+import { I18N } from './ui/i18n.js?v=91024';
+import { initScrambleText } from './animations/scrambleText.js?v=91024';
+
+import { pauseOffscreenAnimations } from './systems/perf.js';
+import { initPageText, setPageText } from './ui/pageText.js?v=91024';
+
+function safe(label, fn, fallback = null) {
+  try {
+    return fn();
+  } catch (err) {
+    console.error(`[init:${label}]`, err);
+    return fallback;
+  }
+}
+
+const pendingLazy = new Map();
+function whenNearViewport(selector, fn, margin = '400px') {
+  const el = document.querySelector(selector);
+  if (!el) return;
+  if (!('IntersectionObserver' in window)) { safe(selector, fn); return; }
+  pendingLazy.get(selector)?.disconnect();
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    pendingLazy.delete(selector);
+    safe(selector, fn);
+  }, { rootMargin: `${margin} 0px` });
+  pendingLazy.set(selector, io);
+  io.observe(el);
+}
+
+const defaultUi = { ...I18N.en };
 let state = loadPortfolioState();
+initPageText(state.pageText);
 const currentLang = 'en';
 let activeFilter = 'all';
 let searchQuery = '';
@@ -64,23 +102,31 @@ function renderProjectsSection() {
 }
 
 function renderAll() {
-  renderStaticTranslations(currentLang);
-  renderHero(state, currentLang);
-  renderAboutAndPartners(state, currentLang);
-  renderSkillsAndMarquee(state);
-  renderProjectsSection();
-  renderGitHubReposList(currentLang);
-  renderPhotoClipsDeck(state, (item) => mediaModal.open(item), currentLang);
-  renderExperienceTimeline(state, (item) => mediaModal.open(item), currentLang, initExpMilestoneScene);
-  renderCertificatesAndPub(state, (item) => mediaModal.open(item), currentLang);
-  renderTestimonials(
+  const step = (label, fn) => safe(`render:${label}`, fn);
+  step('pageText', () => setPageText(state.pageText));
+  step('i18n', () => Object.assign(I18N.en, defaultUi, state.ui));
+  step('static', () => renderStaticTranslations(currentLang));
+  step('hero', () => renderHero(state, currentLang));
+  step('about', () => renderAboutAndPartners(state, currentLang));
+  step('skills', () => renderSkillsAndMarquee(state));
+  step('projects', renderProjectsSection);
+  step('github', () => renderGitHubReposList(currentLang));
+  step('clips', () => renderPhotoClipsDeck(state, (item) => mediaModal.open(item), currentLang));
+  step('experience', () => renderExperienceTimeline(
+    state,
+    (item) => mediaModal.open(item),
+    currentLang,
+    () => whenNearViewport('#experience-timeline', initExpMilestoneScene)
+  ));
+  step('certs', () => renderCertificatesAndPub(state, (item) => mediaModal.open(item), currentLang));
+  step('testimonials', () => renderTestimonials(
     state,
     (next) => {
       state = next;
     },
     savePortfolioState,
     showToast
-  );
+  ));
   if (document.body.classList.contains('admin-active')) {
     document.querySelectorAll('.admin-only-btn').forEach((b) => {
       b.style.display = 'inline-flex';
@@ -97,10 +143,23 @@ if (window.location.hash) {
 }
 window.scrollTo(0, 0);
 
-const workbenchApi = initWorkbenchScene(
+const workbenchApi = safe('workbench', () => initWorkbenchScene(
   (sec) => motionApi?.scrollToSection(sec),
-  (isLampOn) => showToast(isLampOn ? 'Desk lamp switched ON' : 'Desk lamp switched OFF')
-);
+  (isLampOn) => showToast(isLampOn ? 'Desk lamp switched ON' : 'Desk lamp switched OFF'),
+  (mode) => selectTime(mode)
+));
+
+function selectTime(mode) {
+  workbenchApi?.setLampForce(null);
+  if (!lightingApi) return;
+  if (mode === 'auto') {
+    lightingApi.resetAuto();
+    showToast('Automatic lighting is on');
+    return;
+  }
+  lightingApi.setTheme(mode);
+  showToast('Light mode changed · press reset for automatic');
+}
 
 lightingApi = initTimeLighting((mode) => {
   workbenchApi?.updateLightingForMode(mode);
@@ -115,7 +174,7 @@ pullSwitchApi = initPullSwitchPhysics(() => {
   showToast(next === 'dark' ? 'Dark mode · Desk lamp ON' : 'Light mode · Studio daylight');
 });
 
-motionApi = initMotionAndScroll(workbenchApi);
+motionApi = safe('motion', () => initMotionAndScroll(workbenchApi));
 motionApi?.scrollToTopImmediate?.();
 
 window.addEventListener('beforeunload', () => {
@@ -141,28 +200,46 @@ let skeletonDismissed = false;
 function dismissPageSkeleton() {
   if (skeletonDismissed) return;
   skeletonDismissed = true;
+  clearTimeout(window.__skFailsafe);
   const sk = document.getElementById('page-skeleton');
   if (!sk) return;
   sk.classList.add('is-done');
+  safe('hero-entrance', () => motionApi?.playHeroEntrance?.());
   setTimeout(() => sk.remove(), 460);
 }
 
-renderAll();
-initLanyardPhysics(state.profile.portfolioUrl);
-initContactPenScene();
-initKnowledgeGraph(state);
-initSlateCursorAndParticles();
-loadGitHubOtherProjects(state.profile.githubUser, currentLang);
-initMiniGamesHub();
-renderContactSection(state, showToast);
+// Konten utama dirender dulu, lalu skeleton ditutup.
+safe('renderAll', renderAll);
 
+// Fallback tetap didaftarkan SEBELUM init berat, bukan sesudahnya.
+setTimeout(dismissPageSkeleton, 1200);
 const fontsPromise = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-Promise.race([fontsPromise, new Promise((r) => setTimeout(r, 900))]).then(() => {
-  const elapsed = performance.now() - bootStartedAt;
-  const remaining = Math.max(0, 420 - elapsed);
+Promise.race([fontsPromise, new Promise((r) => setTimeout(r, 500))]).then(() => {
+  const remaining = Math.max(0, 250 - (performance.now() - bootStartedAt));
   setTimeout(dismissPageSkeleton, remaining);
 });
-setTimeout(dismissPageSkeleton, 1800);
+
+// Init berat (WebGL, canvas, game) ditunda supaya tidak memblokir first paint.
+const idle = window.requestIdleCallback
+  ? (fn) => window.requestIdleCallback(fn, { timeout: 1500 })
+  : (fn) => setTimeout(fn, 200);
+
+safe('scramble', initScrambleText);
+safe('github', () => loadGitHubOtherProjects(state.profile.githubUser, currentLang));
+safe('contact', () => renderContactSection(state, showToast));
+safe('pause-offscreen', pauseOffscreenAnimations);
+
+idle(() => {
+  safe('lanyard', () => initLanyardPhysics(state.profile.portfolioUrl));
+  safe('id-quote', initIdQuote);
+  whenNearViewport('#contact', initContactPenScene, '300px');
+  safe('knowledge-graph', () => initKnowledgeGraph(state));
+  idle(() => {
+    safe('cursor-particles', initSlateCursorAndParticles);
+    safe('ambient-bg', initAmbientBackgrounds);
+    safe('mini-games', initMiniGamesHub);
+  });
+});
 
 document.querySelectorAll('.top-nav .nav-link, .scroll-link').forEach((link) => {
   link.addEventListener('click', (e) => {
@@ -215,7 +292,6 @@ document.getElementById('view-radar-btn')?.addEventListener('click', () => {
 document.querySelectorAll('.filter-pill').forEach((btn) => {
   btn.addEventListener('click', () => {
     activeFilter = btn.dataset.filter || 'all';
-    projectsExpanded = true;
     document.querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
     renderProjectsSection();
   });
@@ -223,8 +299,5 @@ document.querySelectorAll('.filter-pill').forEach((btn) => {
 
 document.getElementById('project-search-input')?.addEventListener('input', (e) => {
   searchQuery = e.target.value;
-  if (searchQuery.trim().length > 0) {
-    projectsExpanded = true;
-  }
   renderProjectsSection();
 });

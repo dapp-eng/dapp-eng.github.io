@@ -14,6 +14,11 @@
       var dec = h + m / 60;
       document.documentElement.setAttribute('data-sk-theme', (dec >= 5 && dec < 18.5) ? 'light' : 'dark');
     })();
+    // Failsafe: skeleton tidak boleh menahan halaman lebih dari 3 detik
+    window.__skFailsafe = setTimeout(function () {
+      var sk = document.getElementById('page-skeleton');
+      if (sk) { sk.classList.add('is-done'); setTimeout(function () { sk.remove(); }, 460); }
+    }, 3000);
   </script>
   <style>
     #page-skeleton {
@@ -121,19 +126,22 @@
       .sk-bottom-grid { grid-template-columns: 1fr; }
       .sk-card:nth-child(n+2) { display: none; }
     }
-  </style>
+</style>
 
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <link rel="stylesheet" href="css/tokens.css?v=9">
-  <link rel="stylesheet" href="css/base.css?v=13">
-  <link rel="stylesheet" href="css/navbar-hero.css?v=10">
-  <link rel="stylesheet" href="css/sections.css?v=19">
-  <link rel="stylesheet" href="css/modals-games.css?v=9">
-  <link rel="stylesheet" href="css/responsive.css?v=17">
+  <link rel="stylesheet" href="css/tokens.css?v=91024">
+  <link rel="stylesheet" href="css/base.css?v=91024">
+  <link rel="stylesheet" href="css/navbar-hero.css?v=91024">
+  <link rel="stylesheet" href="css/sections.css?v=91024">
+  <link rel="stylesheet" href="css/modals-games.css?v=91024">
+  <link rel="stylesheet" href="css/responsive.css?v=91024">
+  <link rel="stylesheet" href="css/upgrades.css?v=91024">
 </head>
 <body>
 
@@ -180,6 +188,7 @@
     </div>
   </div>
 
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <header class="top-nav-shell">
     <nav class="top-nav">
       <ul class="nav-links" id="nav-links">
@@ -187,7 +196,7 @@
         <li><a href="#about" class="nav-link"><i class="fa-regular fa-user"></i> <span data-i18n="navAbout">About</span></a></li>
         <li><a href="#skills" class="nav-link"><i class="fa-solid fa-microchip"></i> <span data-i18n="navSkills">Skills</span></a></li>
         <li><a href="#projects" class="nav-link"><i class="fa-solid fa-chart-column"></i> <span data-i18n="navProjects">Projects</span></a></li>
-        <li><a href="#clips" class="nav-link"><i class="fa-regular fa-images"></i> <span data-i18n="navClips">Moments</span></a></li>
+        <li><a href="#clips" class="nav-link"><i class="fa-regular fa-images"></i> <span data-i18n="navClips">Highlights</span></a></li>
         <li><a href="#experience" class="nav-link"><i class="fa-solid fa-briefcase"></i> <span data-i18n="navExperience">Experience</span></a></li>
         <li><a href="#achievements" class="nav-link"><i class="fa-solid fa-award"></i> <span data-i18n="navAwards">Awards</span></a></li>
         <li><a href="#publications" class="nav-link"><i class="fa-solid fa-book-open"></i> <span data-i18n="navPubs">Research</span></a></li>
@@ -251,6 +260,7 @@
     </section>
 
     <section id="about" class="section-paper">
+      <canvas class="section-ambient-canvas" data-ambient-mode="paper" aria-hidden="true"></canvas>
       <div class="container">
         <div class="section-header">
           <div>
@@ -267,53 +277,80 @@
               <div class="lanyard-metal-clip"></div>
               <div class="badge-flipper" id="badge-flipper">
                 <div class="badge-face id-card-shell">
-                  <div class="id-card-top">
-                    <span>UNESA · LAB BIG DATA</span>
-                    <span>3.94 GPA</span>
-                  </div>
-                  <div class="id-card-body">
-                    <div class="id-card-vert">DATA SCIENCE</div>
-                    <div class="id-card-main">
-                      <div class="id-card-photo-box">
-                        <img id="lanyard-front-photo" src="assets/images/profile.png" alt="Daffa Ahmad Pangreksa" draggable="false">
-                      </div>
-                      <strong class="id-card-name">Daffa Ahmad Pangreksa</strong>
-                      <span class="id-card-role">AI Researcher &amp; DS Student</span>
-                      <div class="id-card-tags">
-                        <span>Graph NN</span>
-                        <span>LightGBM</span>
-                        <span>LSTM</span>
-                        <span>Python &amp; SQL</span>
-                      </div>
-                      <div class="id-card-foot">
-                        <span>GRESIK, ID</span>
-                        <span>CLICK TO FLIP</span>
+                  <span class="id-card-holo" aria-hidden="true"></span>
+                  <div class="id-card-chevron-top">
+                    <span class="id-card-diag-stripe" aria-hidden="true"></span>
+                    <div class="id-card-punch-hole" aria-hidden="true"></div>
+                    <div class="id-crest-head">
+                      <img src="assets/logos/unesa.webp" alt="UNESA">
+                      <div>
+                        <strong>UNESA</strong>
+                        <span>FMIPA · LAB BIG DATA</span>
                       </div>
                     </div>
+                    <span class="id-motto-line">RESEARCH · ANALYTICS · IMPACT</span>
                   </div>
+                  <div class="id-avatar-wrap">
+                    <div class="id-avatar-circle">
+                      <img id="lanyard-front-photo" src="assets/images/profile.webp" decoding="async" alt="Daffa Ahmad Pangreksa" draggable="false">
+                    </div>
+                  </div>
+                  <div class="id-card-body-clean">
+                    <strong class="id-card-name">DAFFA AHMAD PANGREKSA</strong>
+                    <span class="id-card-role">B.Sc. Data Science · AI Researcher</span>
+                    <div class="id-kv-table">
+                      <div class="id-kv-row"><span>ID CODE</span><span>: UNESA DS 024</span></div>
+                      <div class="id-kv-row"><span>BATCH</span><span>: 2024 to Present</span></div>
+                      <div class="id-kv-row"><span>DIVISION</span><span>: Big Data Analysis</span></div>
+                      <div class="id-kv-row"><span>ACADEMIC</span><span>: GPA 3.94 / 4.00</span></div>
+                    </div>
+                    <div class="id-card-footer-row">
+                      <div class="id-sig-block">
+                        <span class="id-sig-script">Daffa A. P.</span>
+                        <span class="id-sig-label">RESEARCHER</span>
+                      </div>
+                      <span class="id-flip-hint">CLICK TO FLIP</span>
+                    </div>
+                  </div>
+                  <div class="id-corner-accent" aria-hidden="true"><span>DS</span></div>
                 </div>
 
                 <div class="badge-face badge-back">
-                  <div>
-                    <div class="mono" style="font-size:10px;color:var(--accent-sky);letter-spacing:0.12em;" data-i18n="badgeBackHead">VERIFIED RESEARCHER ID</div>
-                    <strong style="display:block;font-size:16px;margin-top:4px;">Daffa Ahmad Pangreksa</strong>
-                    <p style="font-size:12px;color:#9cb7d9;margin-top:6px;" data-i18n="badgeBackSub">Active researcher at Laboratorium Big Data Analysis FMIPA UNESA. 11x National Competition Awardee.</p>
-                  </div>
-                  <div class="badge-qr-wrap">
-                    <div id="lanyard-qr-box"></div>
-                    <div style="font-size:11px;color:#cbdcf2;">
-                      <strong style="display:block;color:#ffffff;" data-i18n="scanPortfolio">Scan Portfolio</strong>
-                      <span data-i18n="digitalCardSub">Digital Profile Card</span>
+                  <div class="id-back-punch-wrap" aria-hidden="true"><span class="id-card-punch-hole dark"></span></div>
+                  <div class="id-back-main">
+                    <img class="id-back-crest" src="assets/logos/unesa.webp" alt="UNESA Crest">
+                    <p class="id-back-legal">Verified researcher &amp; teaching assistant at Laboratorium Big Data Analysis FMIPA UNESA. 11x National Competition Awardee.</p>
+                    <div class="id-back-contact-mini">
+                      <span><i class="fa-solid fa-phone"></i> +62 896 8700 8503</span>
+                      <span><i class="fa-solid fa-circle-check"></i> STATUS: OPEN TO COLLABORATE</span>
+                    </div>
+                    <div class="badge-qr-wrap">
+                      <div id="lanyard-qr-box"></div>
                     </div>
                   </div>
-                  <div class="mono" style="font-size:10px;color:#6ee7b7;display:flex;justify-content:space-between;">
-                    <span data-i18n="statusOpen">STATUS: OPEN</span>
-                    <span data-i18n="clickToFlip">CLICK TO FLIP</span>
+                  <div class="id-back-foot-band">
+                    <span><i class="fa-solid fa-location-dot"></i> Surabaya &amp; Gresik, Indonesia</span>
+                    <span><i class="fa-solid fa-globe"></i> dapp-eng.github.io</span>
+                    <span><i class="fa-solid fa-envelope"></i> daffaahmadpangreksa@gmail.com</span>
                   </div>
                 </div>
               </div>
             </div>
-            <div></div>
+            <div class="id-extra-panel" id="id-extra-panel">
+              <figure class="id-quote-note" data-tone="yellow" role="button" tabindex="0" aria-label="Quote note. Swipe the mouse across it or click to tear it off and show a new quote.">
+                <span class="id-quote-tape" aria-hidden="true"></span>
+                <blockquote aria-live="polite">&ldquo;All models are wrong, but some are useful.&rdquo;</blockquote>
+                <figcaption class="id-quote-foot"><span class="id-quote-author">George E. P. Box</span></figcaption>
+              </figure>
+            </div>
+            <a class="cv-cta-card" id="cv-download-box" href="assets/CV%20ATS%20-%20Daffa%20Ahmad%20Pangreksa.pdf" download="Daffa_Ahmad_Pangreksa_CV.pdf" target="_blank" rel="noopener">
+              <span class="cv-cta-icon"><i class="fa-solid fa-file-pdf"></i></span>
+              <span class="cv-cta-text">
+                <strong>DOWNLOAD CV</strong>
+                <span>ATS Format PDF</span>
+              </span>
+              <span class="cv-cta-arrow"><i class="fa-solid fa-download"></i></span>
+            </a>
           </div>
 
           <div class="about-right-col">
@@ -326,7 +363,7 @@
           <h3 style="font-size:22px;font-weight:700;margin-bottom:6px;" data-i18n="partnersTitle">Institutions, Labs &amp; Partners</h3>
           <div class="partners-bento-wrap">
             <div class="partner-photo-card">
-              <img id="partner-side-photo" src="assets/images/profile2.png" alt="Daffa Ahmad Pangreksa">
+              <img id="partner-side-photo" src="assets/images/profile2.webp" loading="lazy" decoding="async" alt="Daffa Ahmad Pangreksa">
               <span class="partner-photo-badge">Data Science × AI Research</span>
             </div>
             <div class="partners-grid" id="partners-grid"></div>
@@ -336,6 +373,7 @@
     </section>
 
     <section id="skills" class="section-paper-alt">
+      <canvas class="section-ambient-canvas" data-ambient-mode="paper" aria-hidden="true"></canvas>
       <div class="container">
         <div class="section-header">
           <div>
@@ -351,23 +389,24 @@
         </div>
 
         <div class="skills-toolbar">
-          <strong style="font-size:18px;" data-i18n="skillsBreakdown">Core Capability Breakdown</strong>
+          <strong style="font-size:18px;" data-i18n="skillsBreakdown">Core Competence Breakdown</strong>
           <div class="view-switch-group">
-            <button class="view-switch-btn active" id="view-cards-btn" type="button"><i class="fa-solid fa-bars-progress"></i> <span data-i18n="viewCards">Progress Cards</span></button>
-            <button class="view-switch-btn" id="view-radar-btn" type="button"><i class="fa-solid fa-chart-pie"></i> <span data-i18n="viewRadar">Radar View</span></button>
+            <button class="view-switch-btn active" id="view-cards-btn" type="button"><i class="fa-solid fa-bars-progress"></i> <span data-i18n="viewCards">Metric Breakdown</span></button>
+            <button class="view-switch-btn" id="view-radar-btn" type="button"><i class="fa-solid fa-chart-pie"></i> <span data-i18n="viewRadar">Skill Matrix</span></button>
           </div>
         </div>
 
         <div class="skills-grid-cards" id="skills-grid-cards"></div>
         <div class="radar-wrap-card" id="radar-wrap-card">
-          <canvas id="skills-radar-canvas" height="320"></canvas>
+          <div class="radar-stage"><canvas id="skills-radar-canvas"></canvas></div>
+          <div class="radar-side" id="radar-side"></div>
         </div>
 
         <div class="kg-panel" id="knowledge-graph">
           <div class="kg-toolbar">
             <div>
-              <span class="mono" style="font-size:11px;color:var(--accent-sky);" data-i18n="kgOverline">RELATIONAL NETWORK</span>
-              <h3 style="font-size:20px;font-weight:700;" data-i18n="kgTitle">Interactive Knowledge Graph</h3>
+              <span class="mono" style="font-size:11px;color:var(--accent-sky);" data-i18n="kgOverline">DOMAIN NETWORK</span>
+              <h3 style="font-size:20px;font-weight:700;" data-i18n="kgTitle">Skills, Research &amp; Applied Projects</h3>
             </div>
             <div class="kg-filter-row">
               <button class="kg-btn active" data-kg-filter="all" type="button" data-i18n="kgAll">All</button>
@@ -438,16 +477,17 @@
     </section>
 
     <section id="clips" class="section-room">
+      <canvas class="section-ambient-canvas" data-ambient-mode="room" aria-hidden="true"></canvas>
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker"><i class="fa-solid fa-thumbtack"></i> <span data-i18n="clipsKicker">Pinned Field Memories</span></span>
-            <h2 class="section-title"><span data-i18n="clipsTitlePrefix">Competition &amp; Lab</span> <span class="editorial-italic" data-i18n="clipsTitleAccent">Photo Clips</span></h2>
+            <span class="section-kicker"><i class="fa-solid fa-thumbtack"></i> <span data-i18n="clipsKicker">Competitions, Honors &amp; Lab Life</span></span>
+            <h2 class="section-title"><span data-i18n="clipsTitlePrefix">Field</span> <span class="editorial-italic" data-i18n="clipsTitleAccent">Highlights</span></h2>
           </div>
           <p class="section-lead" data-i18n="clipsLead">Highlights from national data science competitions, academic honors, and laboratory research collaborations at UNESA.</p>
         </div>
 
-        <div class="clips-room-stage" id="clips-room-stage"></div>
+        <div class="clips-room-frame"><div class="clips-room-stage" id="clips-room-stage"></div></div>
 
         <div class="clips-tour-bar">
           <button class="tour-circle-btn" id="clips-prev-btn" type="button" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
@@ -459,6 +499,7 @@
     </section>
 
     <section id="experience" class="section-slate">
+      <canvas class="section-ambient-canvas" data-ambient-mode="slate" aria-hidden="true"></canvas>
       <div class="container">
         <div class="section-header">
           <div>
@@ -473,21 +514,45 @@
     </section>
 
     <section id="achievements" class="section-paper">
+      <canvas class="section-ambient-canvas" data-ambient-mode="paper" aria-hidden="true"></canvas>
       <div class="container">
         <div class="section-header">
           <div>
             <span class="section-kicker"><i class="fa-solid fa-trophy"></i> <span data-i18n="certKicker">Honors &amp; Certificates</span></span>
             <h2 class="section-title"><span data-i18n="certTitlePrefix">Verified</span> <span class="editorial-italic" data-i18n="certTitleAccent">Credentials</span></h2>
           </div>
-          <p class="section-lead" data-i18n="certLead">National competition awards and verified industry certifications.</p>
+          <p class="section-lead" data-i18n="certLead">National competition awards, verified credentials, and behind the scenes collaboration moments.</p>
         </div>
 
-        <div class="cert-spotlight-row" id="cert-spotlight-row"></div>
-        <div class="certs-4col-grid" id="certs-4col-grid"></div>
+        <div class="cert-spotlight-wrap" id="cert-spotlight-wrap">
+          <button class="tour-circle-btn cert-spot-nav prev" id="cert-spot-prev" type="button" aria-label="Previous Highlight"><i class="fa-solid fa-chevron-left"></i></button>
+          <div class="cert-spotlight-row" id="cert-spotlight-row"></div>
+          <button class="tour-circle-btn cert-spot-nav next" id="cert-spot-next" type="button" aria-label="Next Highlight"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+        <div class="cert-wall-wrap" id="cert-wall-wrap">
+          <div class="cert-stream-viewport">
+            <div class="cert-stream-row" id="cert-stream-top"></div>
+            <div class="cert-stream-row reverse" id="cert-stream-bottom"></div>
+          </div>
+          <div class="cert-inspector-panel" id="cert-inspector-panel"></div>
+        </div>
+
+        <div class="bts-gallery-block" id="bts-gallery-block">
+          <div class="bts-header-row">
+            <div>
+              <span class="mono" style="font-size:11px;color:var(--accent-primary);">FIELDWORK ARCHIVE</span>
+              <h3>Behind the Scenes</h3>
+            </div>
+            <span class="mono bts-sub-badge">Drag to slide, click to open</span>
+          </div>
+          <div class="pl-wall" id="bts-photo-grid"></div>
+        </div>
       </div>
     </section>
 
     <section id="publications" class="section-paper-alt">
+      <canvas class="section-ambient-canvas" data-ambient-mode="paper" aria-hidden="true"></canvas>
       <div class="container">
         <div class="section-header">
           <div>
@@ -502,6 +567,7 @@
     </section>
 
     <section id="testimonials" class="section-paper">
+      <canvas class="section-ambient-canvas" data-ambient-mode="paper" aria-hidden="true"></canvas>
       <div class="container">
         <div class="section-header">
           <div>
@@ -534,6 +600,7 @@
     </section>
 
     <section id="contact" class="section-paper-alt">
+      <canvas class="section-ambient-canvas" data-ambient-mode="paper" aria-hidden="true"></canvas>
       <div class="container">
         <div class="section-header">
           <div>
@@ -564,6 +631,13 @@
               <div>
                 <div class="mono" style="font-size:11px;color:var(--text-secondary);">LINKEDIN</div>
                 <strong>Daffa Ahmad Pangreksa</strong>
+              </div>
+            </a>
+            <a class="contact-tile" href="https://www.instagram.com/dffaa.ap/" target="_blank" rel="noopener">
+              <div class="contact-ico"><i class="fa-brands fa-instagram"></i></div>
+              <div>
+                <div class="mono" style="font-size:11px;color:var(--text-secondary);">INSTAGRAM</div>
+                <strong>@dffaa.ap</strong>
               </div>
             </a>
             <div class="contact-tile">
@@ -615,6 +689,13 @@
         </div>
       </div>
     </section>
+    <div class="sunlight-flow" id="sunlight-flow" aria-hidden="true">
+      <span class="sun-glow"></span>
+      <span class="sun-shaft s1"></span>
+      <span class="sun-shaft s2"></span>
+      <span class="sun-shaft s3"></span>
+      <span class="sun-shaft s4"></span>
+    </div>
   </main>
 
   <footer class="pro-footer">
@@ -631,15 +712,15 @@
           <ul class="footer-link-list">
             <li><a href="#home" class="scroll-link" data-i18n="footerNavHome">Home Overview</a></li>
             <li><a href="#about" class="scroll-link" data-i18n="footerNavAbout">Profile &amp; Partners</a></li>
-            <li><a href="#skills" class="scroll-link" data-i18n="footerNavSkills">Skills &amp; Knowledge Graph</a></li>
+            <li><a href="#skills" class="scroll-link" data-i18n="footerNavSkills">Technical Stack &amp; Domains</a></li>
             <li><a href="#projects" class="scroll-link" data-i18n="footerNavProj">Featured Projects</a></li>
           </ul>
         </div>
         <div>
           <div class="footer-col-head" data-i18n="footerCredHead">Credentials</div>
           <ul class="footer-link-list">
-            <li><a href="#clips" class="scroll-link" data-i18n="footerClips">Photo Clips Deck</a></li>
-            <li><a href="#experience" class="scroll-link" data-i18n="footerExp">Experience Timeline</a></li>
+            <li><a href="#clips" class="scroll-link" data-i18n="footerClips">Field Highlights</a></li>
+            <li><a href="#experience" class="scroll-link" data-i18n="footerExp">Work &amp; Lab Experience</a></li>
             <li><a href="#achievements" class="scroll-link" data-i18n="footerAwards">Awards &amp; Certificates</a></li>
             <li><a href="#publications" class="scroll-link" data-i18n="footerPubs">RAPIDS Publication</a></li>
             <li><a href="#testimonials" class="scroll-link" data-i18n="footerNotes">Collaborator Notes</a></li>
@@ -650,6 +731,7 @@
           <ul class="footer-link-list">
             <li><a href="https://github.com/dapp-eng" target="_blank" rel="noopener">GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/daffaahmadpangreksa" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/dffaa.ap/" target="_blank" rel="noopener">Instagram (@dffaa.ap)</a></li>
             <li><a href="https://ejournal.unesa.ac.id/index.php/rapids/article/view/77923" target="_blank" rel="noopener" data-i18n="footerPaper">RAPIDS Paper</a></li>
             <li><a href="mailto:daffaahmadpangreksa@gmail.com" data-i18n="footerEmail">Email Direct</a></li>
           </ul>
@@ -720,14 +802,14 @@
     </div>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
-  <script type="module" src="js/main.js?v=20"></script>
+  <script type="module" src="js/main.js?v=91024"></script>
 </body>
 </html>
