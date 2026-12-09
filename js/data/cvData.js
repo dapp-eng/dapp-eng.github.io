@@ -2555,7 +2555,7 @@ export const CV_DATA = {
       "year": "2026",
       "animType": "ml",
       "desc": "Second nationally among 120 submissions for RADENSA dengue forecasting.",
-      "docImage": ""
+      "docImage": "assets/uploads/a8587fc9278cd963.png"
     },
     {
       "id": "ach_semar",
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796818028790
+  "publishedAt": 1796818055121
 };
