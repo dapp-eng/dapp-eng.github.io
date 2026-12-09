@@ -2452,14 +2452,6 @@ export const CV_DATA = {
   ],
   "bts": [
     {
-      "id": "bts_gemastik",
-      "year": "'26",
-      "title": "Best Intern, 1st Overall & Best in CRM Division",
-      "subtitle": "Achieved final evaluation score of 98.34 out of 100 across all divisions.",
-      "animType": "award",
-      "docImage": "assets/uploads/e271cd4a44c809c8.jpg"
-    },
-    {
       "id": "bts_ikms",
       "year": "'26",
       "title": "Silver Medal · IKMS 2026",
@@ -2835,5 +2827,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796815838948
+  "publishedAt": 1796815987137
 };
