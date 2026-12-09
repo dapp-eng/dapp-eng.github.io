@@ -686,7 +686,7 @@ export const CV_DATA = {
       ],
       "liveUrl": "http://bluradar.vercel.app",
       "githubUrl": "",
-      "docImage": "",
+      "docImage": "assets/uploads/80f1a190b88c7d53.png",
       "infographicUrl": "",
       "pptUrl": "",
       "reportUrl": "",
@@ -2697,5 +2697,5 @@ export const CV_DATA = {
   ],
   "ui": {},
   "pageText": {},
-  "publishedAt": 1796806757724
+  "publishedAt": 1796806889893
 };
