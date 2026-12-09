@@ -2519,7 +2519,7 @@ export const CV_DATA = {
       "year": "2026",
       "animType": "ml",
       "desc": "Ranked first in seismic magnitude prediction (0.1837) and compiler classification (0.613).",
-      "docImage": ""
+      "docImage": "assets/uploads/cec61a8bb43ecf4f.png"
     },
     {
       "id": "ach_blu",
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796817782787
+  "publishedAt": 1796817828539
 };
