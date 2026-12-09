@@ -2495,6 +2495,15 @@ export const CV_DATA = {
       "docImage": "assets/uploads/67f2b1a1a19d5382.jpg"
     },
     {
+      "id": "ach_datathon",
+      "title": "Top 4 Finalist, Datathon RISTEK",
+      "issuer": "Fasilkom Universitas Indonesia",
+      "year": "2026",
+      "animType": "geo",
+      "desc": "Built POSEIDON satellite radar prioritization across 184,000+ detections.",
+      "docImage": "assets/uploads/8c87b872365ee334.png"
+    },
+    {
       "id": "ach_gemastik",
       "title": "National Finalist, GEMASTIK XIX Division VII",
       "issuer": "Scientific Paper Division",
@@ -2511,15 +2520,6 @@ export const CV_DATA = {
       "animType": "ml",
       "desc": "Ranked first in seismic magnitude prediction (0.1837) and compiler classification (0.613).",
       "docImage": ""
-    },
-    {
-      "id": "ach_datathon",
-      "title": "Top 4 Finalist, Datathon RISTEK",
-      "issuer": "Fasilkom Universitas Indonesia",
-      "year": "2026",
-      "animType": "geo",
-      "desc": "Built POSEIDON satellite radar prioritization across 184,000+ detections.",
-      "docImage": "assets/uploads/8c87b872365ee334.png"
     },
     {
       "id": "ach_blu",
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796816347602
+  "publishedAt": 1796816395589
 };
