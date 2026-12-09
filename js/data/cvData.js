@@ -2442,6 +2442,14 @@ export const CV_DATA = {
       "docImage": ""
     },
     {
+      "id": "clip_1796819205481",
+      "year": "'26",
+      "title": "Teaching Assistant in DSA",
+      "subtitle": "Mentored 70+ students in Python labs on search, sorting, recursion, and graph traversal.",
+      "animType": "award",
+      "docImage": "assets/uploads/2f3ee12e3950adc8.jpg"
+    },
+    {
       "id": "clip_1796818977874",
       "year": "'26",
       "title": "Teaching Assistant in Basic Programming (2026)",
@@ -2843,5 +2851,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796819243948
+  "publishedAt": 1796819313374
 };
