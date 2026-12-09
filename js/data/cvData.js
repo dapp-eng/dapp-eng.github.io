@@ -2452,7 +2452,7 @@ export const CV_DATA = {
     {
       "id": "clip_1796818977874",
       "year": "'26",
-      "title": "Teaching Assistant in Basic Programming (2026)",
+      "title": "Teaching Assistant in Basic Programming",
       "subtitle": "Teach 60+ students across two sections to write and debug programs through eight practical sessions.",
       "animType": "award",
       "docImage": "assets/uploads/c6aeba159d12df06.jpg"
@@ -2851,5 +2851,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796819313374
+  "publishedAt": 1796819383385
 };
