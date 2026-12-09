@@ -2418,22 +2418,6 @@ export const CV_DATA = {
       "docImage": ""
     },
     {
-      "id": "clip_unair",
-      "year": "'26",
-      "title": "1st Place Kaggle · UNAIR",
-      "subtitle": "Double first place finish in seismic magnitude prediction and compiler classification.",
-      "animType": "ml",
-      "docImage": ""
-    },
-    {
-      "id": "clip_kse",
-      "year": "'26",
-      "title": "1st Place · KSE Juara USU",
-      "subtitle": "GeoStunting geospatial ML targeting nutrition intervention across 514 Indonesian districts.",
-      "animType": "geo",
-      "docImage": ""
-    },
-    {
       "id": "clip_jalanlangit",
       "year": "'26",
       "title": "#1 Best Intern · Jalan Langit",
@@ -2835,5 +2819,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796818723102
+  "publishedAt": 1796818782014
 };
