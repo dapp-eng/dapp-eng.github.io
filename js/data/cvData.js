@@ -2005,8 +2005,8 @@ export const CV_DATA = {
         }
       ],
       "liveUrl": "https://dashboard-psd-dd.streamlit.app/",
-      "githubUrl": "",
-      "docImage": "",
+      "githubUrl": "https://github.com/dapp-eng/music-genre-classifier",
+      "docImage": "assets/uploads/a18a185809655816.png",
       "infographicUrl": "",
       "pptUrl": "",
       "reportUrl": "",
@@ -2697,5 +2697,5 @@ export const CV_DATA = {
   ],
   "ui": {},
   "pageText": {},
-  "publishedAt": 1796809716725
+  "publishedAt": 1796809973252
 };
