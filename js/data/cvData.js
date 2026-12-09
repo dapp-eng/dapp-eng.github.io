@@ -2423,7 +2423,7 @@ export const CV_DATA = {
       "title": "#1 Best Intern · Jalan Langit",
       "subtitle": "Ranked first overall and best in CRM division with final evaluation score 98.34/100.",
       "animType": "bi",
-      "docImage": "assets/uploads/dcbec451bca43537.jpg"
+      "docImage": "assets/uploads/cd0ee8169ae8c7a6.jpg"
     },
     {
       "id": "clip_labbda",
@@ -2851,5 +2851,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796819528483
+  "publishedAt": 1796819594749
 };
