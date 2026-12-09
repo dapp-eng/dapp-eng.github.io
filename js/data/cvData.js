@@ -593,7 +593,7 @@ export const CV_DATA = {
       ],
       "liveUrl": "https://radensa-web-apk.netlify.app/",
       "githubUrl": "",
-      "docImage": "",
+      "docImage": "assets/uploads/bf131be29420552b.png",
       "infographicUrl": "",
       "pptUrl": "",
       "reportUrl": "",
@@ -2697,5 +2697,5 @@ export const CV_DATA = {
   ],
   "ui": {},
   "pageText": {},
-  "publishedAt": 1796806609633
+  "publishedAt": 1796806757724
 };
