@@ -2454,10 +2454,10 @@ export const CV_DATA = {
     {
       "id": "bts_gemastik",
       "year": "'26",
-      "title": "National Finalist · GEMASTIK XIX",
-      "subtitle": "TRACE revocable facial biometric templates reducing reidentification risk to 0.095%.",
-      "animType": "vision",
-      "docImage": ""
+      "title": "Best Intern, 1st Overall & Best in CRM Division",
+      "subtitle": "Achieved final evaluation score of 98.34 out of 100 across all divisions.",
+      "animType": "award",
+      "docImage": "assets/uploads/dcbec451bca43537.jpg"
     },
     {
       "id": "bts_ikms",
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796815530929
+  "publishedAt": 1796815628668
 };
