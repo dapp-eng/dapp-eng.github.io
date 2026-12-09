@@ -2457,7 +2457,7 @@ export const CV_DATA = {
       "title": "Silver Medal · IKMS 2026",
       "subtitle": "MUARA fuel stockout forecasting & tanker routing awarded a Silver Medal.",
       "animType": "award",
-      "docImage": "assets/uploads/050c9a8c64bf68b5.jpg"
+      "docImage": "assets/uploads/e0d91c73dad4089f.jpg"
     },
     {
       "id": "bts_gemastik",
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796814963938
+  "publishedAt": 1796815330887
 };
