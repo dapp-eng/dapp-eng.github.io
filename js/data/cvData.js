@@ -1397,7 +1397,7 @@ export const CV_DATA = {
       ],
       "liveUrl": "https://drive.google.com/file/d/1ay8Bj9geT10g7k73nN__FBNpzYgbmgw9/view?usp=sharing",
       "githubUrl": "",
-      "docImage": "",
+      "docImage": "assets/uploads/d65f8a11f85bbd1b.png",
       "infographicUrl": "",
       "pptUrl": "",
       "reportUrl": "",
@@ -2697,5 +2697,5 @@ export const CV_DATA = {
   ],
   "ui": {},
   "pageText": {},
-  "publishedAt": 1796807675828
+  "publishedAt": 1796807738288
 };
