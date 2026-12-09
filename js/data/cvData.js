@@ -1918,8 +1918,8 @@ export const CV_DATA = {
         }
       ],
       "liveUrl": "https://air-quality-dashboard-int24.streamlit.app/",
-      "githubUrl": "",
-      "docImage": "",
+      "githubUrl": "https://github.com/dapp-eng/air-quality-dashboard",
+      "docImage": "assets/uploads/a18a185809655816.png",
       "infographicUrl": "",
       "pptUrl": "",
       "reportUrl": "",
@@ -2697,5 +2697,5 @@ export const CV_DATA = {
   ],
   "ui": {},
   "pageText": {},
-  "publishedAt": 1796807972718
+  "publishedAt": 1796809716725
 };
