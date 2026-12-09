@@ -2537,7 +2537,7 @@ export const CV_DATA = {
       "year": "2026",
       "animType": "award",
       "desc": "Achieved final evaluation score of 98.34 out of 100 across all divisions.",
-      "docImage": ""
+      "docImage": "assets/uploads/da688efcc690ecfb.png"
     },
     {
       "id": "ach_kse",
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796818055121
+  "publishedAt": 1796818333129
 };
