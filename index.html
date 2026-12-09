@@ -14,7 +14,7 @@
       var dec = h + m / 60;
       document.documentElement.setAttribute('data-sk-theme', (dec >= 5 && dec < 18.5) ? 'light' : 'dark');
     })();
-    // Failsafe: skeleton tidak boleh menahan halaman lebih dari 3 detik
+    
     window.__skFailsafe = setTimeout(function () {
       var sk = document.getElementById('page-skeleton');
       if (sk) { sk.classList.add('is-done'); setTimeout(function () { sk.remove(); }, 460); }
