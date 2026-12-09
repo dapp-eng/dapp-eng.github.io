@@ -2439,7 +2439,7 @@ export const CV_DATA = {
       "title": "ACTION - Event Division Staff",
       "subtitle": "Event Division Staff of ACTION 2025: National Academic Competition of Data Science - HIMASADA UNESA",
       "animType": "award",
-      "docImage": ""
+      "docImage": "assets/uploads/aa412d3f86d8112c.jpg"
     }
   ],
   "bts": [
@@ -2827,5 +2827,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796818967430
+  "publishedAt": 1796819028257
 };
