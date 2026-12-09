@@ -2432,6 +2432,14 @@ export const CV_DATA = {
       "subtitle": "Graph Neural Network coauthorship link prediction across five Indonesian universities.",
       "animType": "graph",
       "docImage": "assets/uploads/464ab4a59b0f6917.jpg"
+    },
+    {
+      "id": "clip_1796818878660",
+      "year": "'25",
+      "title": "ACTION - Event Division Staff",
+      "subtitle": "Event Division Staff of ACTION 2025: National Academic Competition of Data Science - HIMASADA UNESA",
+      "animType": "award",
+      "docImage": ""
     }
   ],
   "bts": [
@@ -2819,5 +2827,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796818916129
+  "publishedAt": 1796818967430
 };
