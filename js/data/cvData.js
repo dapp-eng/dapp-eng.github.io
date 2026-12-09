@@ -129,7 +129,7 @@ export const CV_DATA = {
         "Apr 2026 to Present"
       ],
       "logo": "assets/logos/lab-bigdata.png",
-      "url": "https://dapp-eng.github.io/",
+      "url": "https://www.linkedin.com/in/daffaahmadpangreksa",
       "wide": true,
       "wideFull": true
     },
@@ -2697,5 +2697,5 @@ export const CV_DATA = {
   ],
   "ui": {},
   "pageText": {},
-  "publishedAt": 1796812374700
+  "publishedAt": 1796812385543
 };
