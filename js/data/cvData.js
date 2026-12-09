@@ -2564,7 +2564,7 @@ export const CV_DATA = {
       "year": "2026",
       "animType": "bi",
       "desc": "Placed top 15 among 100+ entries with SiPangan rice surge early warning.",
-      "docImage": ""
+      "docImage": "assets/uploads/6b8d517ccdae7ca0.png"
     },
     {
       "id": "ach_disco",
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796814244354
+  "publishedAt": 1796814273089
 };
