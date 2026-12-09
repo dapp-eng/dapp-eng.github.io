@@ -2474,6 +2474,14 @@ export const CV_DATA = {
       "subtitle": "RADENSA: Rainfall Dengue Spatiotemporal Forecasting System",
       "animType": "ml",
       "docImage": "assets/uploads/410bd41f0d7d57e1.jpg"
+    },
+    {
+      "id": "bts_1796816160849",
+      "year": "'26",
+      "title": "National Finalist, GEMASTIK XIX Division VII",
+      "subtitle": "",
+      "animType": "award",
+      "docImage": "assets/uploads/65fc3decaabf5ed4.jpg"
     }
   ],
   "achievements": [
@@ -2827,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796815987137
+  "publishedAt": 1796816209110
 };
