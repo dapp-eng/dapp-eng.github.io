@@ -2573,7 +2573,7 @@ export const CV_DATA = {
       "year": "2025",
       "animType": "ml",
       "desc": "Achieved R2 of 0.91 predicting profit across 13,564 Indonesian MSMEs.",
-      "docImage": ""
+      "docImage": "assets/uploads/a6edd7c13f7b28b8.png"
     },
     {
       "id": "ach_gisn",
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796817828539
+  "publishedAt": 1796817882487
 };
