@@ -2437,7 +2437,7 @@ export const CV_DATA = {
       "id": "clip_1796819125949",
       "year": "'26",
       "title": "Teaching Assistant in Database",
-      "subtitle": "Guide 31 students through eight database labs, helping them write queries and troubleshoot results.",
+      "subtitle": "Guide 31+ students through eight database labs, helping them write queries and troubleshoot results.",
       "animType": "award",
       "docImage": "assets/uploads/71b5f0dac369ef96.jpg"
     },
@@ -2851,5 +2851,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796820216823
+  "publishedAt": 1796820370637
 };
