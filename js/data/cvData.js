@@ -2519,7 +2519,7 @@ export const CV_DATA = {
       "year": "2026",
       "animType": "geo",
       "desc": "Built POSEIDON satellite radar prioritization across 184,000+ detections.",
-      "docImage": ""
+      "docImage": "assets/uploads/8c87b872365ee334.png"
     },
     {
       "id": "ach_blu",
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796814206126
+  "publishedAt": 1796814244354
 };
