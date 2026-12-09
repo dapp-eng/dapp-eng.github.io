@@ -2591,7 +2591,7 @@ export const CV_DATA = {
       "title": "Data Science Certification",
       "issuer": "Dicoding Indonesia",
       "animType": "ml",
-      "docImage": ""
+      "docImage": "assets/uploads/ba5db346691e5f18.png"
     },
     {
       "id": "cert_ai",
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796814273089
+  "publishedAt": 1796814683558
 };
