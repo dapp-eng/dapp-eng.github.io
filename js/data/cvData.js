@@ -955,9 +955,9 @@ export const CV_DATA = {
           "sub": "RISTEK Fasilkom UI Finalist"
         }
       ],
-      "liveUrl": "",
+      "liveUrl": "https://poseidon-website.netlify.app/",
       "githubUrl": "https://github.com/dapp-eng/poseidon",
-      "docImage": "",
+      "docImage": "assets/uploads/d8fbf4d91f44b209.png",
       "infographicUrl": "",
       "pptUrl": "",
       "reportUrl": "",
@@ -2697,5 +2697,5 @@ export const CV_DATA = {
   ],
   "ui": {},
   "pageText": {},
-  "publishedAt": 1796807108045
+  "publishedAt": 1796807231911
 };
