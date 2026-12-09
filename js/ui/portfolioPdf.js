@@ -1,8 +1,3 @@
-// Portfolio PDF export.
-// Builds a print-optimised A4 document from the live portfolio data (page 1 = cover with
-// the website link + QR code, then every section) and opens the browser print dialog,
-// where "Save as PDF" produces the file. Text stays selectable and links stay clickable.
-
 const CATEGORY_LABELS = {
   ml: 'Machine Learning',
   forecasting: 'Forecasting',
