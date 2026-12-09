@@ -2452,20 +2452,20 @@ export const CV_DATA = {
   ],
   "bts": [
     {
-      "id": "bts_ikms",
-      "year": "'26",
-      "title": "Silver Medal · IKMS 2026",
-      "subtitle": "MUARA fuel stockout forecasting & tanker routing awarded a Silver Medal.",
-      "animType": "award",
-      "docImage": "assets/uploads/e0d91c73dad4089f.jpg"
-    },
-    {
       "id": "bts_gemastik",
       "year": "'26",
       "title": "National Finalist · GEMASTIK XIX",
       "subtitle": "TRACE revocable facial biometric templates reducing reidentification risk to 0.095%.",
       "animType": "vision",
       "docImage": ""
+    },
+    {
+      "id": "bts_ikms",
+      "year": "'26",
+      "title": "Silver Medal · IKMS 2026",
+      "subtitle": "MUARA fuel stockout forecasting & tanker routing awarded a Silver Medal.",
+      "animType": "award",
+      "docImage": "assets/uploads/e0d91c73dad4089f.jpg"
     },
     {
       "id": "bts_unair",
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796815330887
+  "publishedAt": 1796815395329
 };
