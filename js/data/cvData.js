@@ -2513,6 +2513,15 @@ export const CV_DATA = {
       "docImage": "assets/uploads/a143d510e90cfef3.png"
     },
     {
+      "id": "ach_cssmora",
+      "title": "2nd Place, CSSMORA ITS National Scientific Essay",
+      "issuer": "Institut Teknologi Sepuluh Nopember",
+      "year": "2026",
+      "animType": "ml",
+      "desc": "Second nationally among 120 submissions for RADENSA dengue forecasting.",
+      "docImage": ""
+    },
+    {
       "id": "ach_unair",
       "title": "1st Place Kaggle Competition, Campus Data Week",
       "issuer": "Universitas Airlangga",
@@ -2546,15 +2555,6 @@ export const CV_DATA = {
       "year": "2026",
       "animType": "geo",
       "desc": "First place among 56 teams for GeoStunting 514 district risk modeling.",
-      "docImage": ""
-    },
-    {
-      "id": "ach_cssmora",
-      "title": "2nd Place, CSSMORA ITS National Scientific Essay",
-      "issuer": "Institut Teknologi Sepuluh Nopember",
-      "year": "2026",
-      "animType": "ml",
-      "desc": "Second nationally among 120 submissions for RADENSA dengue forecasting.",
       "docImage": ""
     },
     {
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796817322483
+  "publishedAt": 1796817378928
 };
