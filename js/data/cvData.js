@@ -864,8 +864,8 @@ export const CV_DATA = {
         }
       ],
       "liveUrl": "https://tweettrade.netlify.app/",
-      "githubUrl": "",
-      "docImage": "",
+      "githubUrl": "https://github.com/dapp-eng/tweettrade",
+      "docImage": "assets/uploads/07ce9babe9e3fe84.png",
       "infographicUrl": "",
       "pptUrl": "",
       "reportUrl": "",
@@ -2697,5 +2697,5 @@ export const CV_DATA = {
   ],
   "ui": {},
   "pageText": {},
-  "publishedAt": 1796807014527
+  "publishedAt": 1796807108045
 };
