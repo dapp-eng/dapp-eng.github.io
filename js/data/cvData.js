@@ -150,7 +150,7 @@ export const CV_DATA = {
         "3 Certifications"
       ],
       "logo": "assets/logos/dicoding_icon.png",
-      "url": "https://www.dicoding.com/",
+      "url": "https://www.linkedin.com/in/daffaahmadpangreksa",
       "wide": false
     },
     {
@@ -191,7 +191,7 @@ export const CV_DATA = {
         "Cloud Essentials"
       ],
       "logo": "assets/logos/aws.svg",
-      "url": "https://www.linkedin.com/in/daffaahmadpangreksa",
+      "url": "https://aws.amazon.com/",
       "wide": false
     },
     {
@@ -2697,5 +2697,5 @@ export const CV_DATA = {
   ],
   "ui": {},
   "pageText": {},
-  "publishedAt": 1796811773249
+  "publishedAt": 1796812374700
 };
