@@ -2587,6 +2587,13 @@ export const CV_DATA = {
   ],
   "certifications": [
     {
+      "id": "cert_aws",
+      "title": "AWS Knowledge: Cloud Essentials",
+      "issuer": "Amazon Web Services (AWS)",
+      "animType": "engineering",
+      "docImage": "assets/uploads/dc0ba78ec0329f01.jpg"
+    },
+    {
       "id": "cert_ds",
       "title": "Data Science Certification",
       "issuer": "Dicoding Indonesia",
@@ -2613,13 +2620,6 @@ export const CV_DATA = {
       "issuer": "Digital Talent Scholarship (Komdigi)",
       "animType": "engineering",
       "docImage": "assets/uploads/6956fa0356a9b8db.png"
-    },
-    {
-      "id": "cert_aws",
-      "title": "AWS Knowledge: Cloud Essentials",
-      "issuer": "Amazon Web Services (AWS)",
-      "animType": "engineering",
-      "docImage": "assets/uploads/dc0ba78ec0329f01.jpg"
     }
   ],
   "publication": {
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796816267112
+  "publishedAt": 1796816347602
 };
