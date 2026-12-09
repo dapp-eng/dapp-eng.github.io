@@ -2510,16 +2510,7 @@ export const CV_DATA = {
       "year": "2026",
       "animType": "vision",
       "desc": "Reached the national final with TRACE revocable facial biometric templates.",
-      "docImage": "assets/uploads/a143d510e90cfef3.png"
-    },
-    {
-      "id": "ach_cssmora",
-      "title": "2nd Place, CSSMORA ITS National Scientific Essay",
-      "issuer": "Institut Teknologi Sepuluh Nopember",
-      "year": "2026",
-      "animType": "ml",
-      "desc": "Second nationally among 120 submissions for RADENSA dengue forecasting.",
-      "docImage": "assets/uploads/a8587fc9278cd963.png"
+      "docImage": ""
     },
     {
       "id": "ach_unair",
@@ -2528,7 +2519,7 @@ export const CV_DATA = {
       "year": "2026",
       "animType": "ml",
       "desc": "Ranked first in seismic magnitude prediction (0.1837) and compiler classification (0.613).",
-      "docImage": "assets/uploads/cec61a8bb43ecf4f.png"
+      "docImage": ""
     },
     {
       "id": "ach_blu",
@@ -2555,7 +2546,16 @@ export const CV_DATA = {
       "year": "2026",
       "animType": "geo",
       "desc": "First place among 56 teams for GeoStunting 514 district risk modeling.",
-      "docImage": "assets/uploads/1352b0ee2dcabf11.png"
+      "docImage": ""
+    },
+    {
+      "id": "ach_cssmora",
+      "title": "2nd Place, CSSMORA ITS National Scientific Essay",
+      "issuer": "Institut Teknologi Sepuluh Nopember",
+      "year": "2026",
+      "animType": "ml",
+      "desc": "Second nationally among 120 submissions for RADENSA dengue forecasting.",
+      "docImage": ""
     },
     {
       "id": "ach_semar",
@@ -2573,7 +2573,7 @@ export const CV_DATA = {
       "year": "2025",
       "animType": "ml",
       "desc": "Achieved R2 of 0.91 predicting profit across 13,564 Indonesian MSMEs.",
-      "docImage": "assets/uploads/a6edd7c13f7b28b8.png"
+      "docImage": ""
     },
     {
       "id": "ach_gisn",
@@ -2582,7 +2582,7 @@ export const CV_DATA = {
       "year": "2025",
       "animType": "award",
       "desc": "Placed top 10 nationally in competitive mathematics problem solving.",
-      "docImage": "assets/uploads/957cfa815dd94708.png"
+      "docImage": "assets/uploads/25ed313c4d3b5c5d.png"
     }
   ],
   "certifications": [
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796817610390
+  "publishedAt": 1796817739774
 };
