@@ -2178,8 +2178,8 @@ export const CV_DATA = {
         }
       ],
       "liveUrl": "https://superstoredataviz-159-int24.streamlit.app/",
-      "githubUrl": "",
-      "docImage": "",
+      "githubUrl": "https://github.com/dapp-eng/superstore_data_viz",
+      "docImage": "assets/uploads/765addae8ac98823.png",
       "infographicUrl": "",
       "pptUrl": "",
       "reportUrl": "",
@@ -2697,5 +2697,5 @@ export const CV_DATA = {
   ],
   "ui": {},
   "pageText": {},
-  "publishedAt": 1796810148119
+  "publishedAt": 1796810295683
 };
