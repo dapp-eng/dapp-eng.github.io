@@ -1,6 +1,7 @@
 import { loadPortfolioState, savePortfolioState } from './data/defaultState.js?v=91024';
 import { initTimeLighting } from './systems/timeLighting.js?v=91024';
 import { initIdQuote } from './ui/idQuote.js';
+import { initPortfolioPdf } from './ui/portfolioPdf.js';
 import { initWorkbenchScene } from './three/workbenchScene.js?v=91024';
 import { initContactPenScene } from './three/contactPenScene.js?v=91024';
 import { initPullSwitchPhysics } from './systems/pullSwitchPhysics.js?v=91024';
@@ -232,6 +233,7 @@ safe('pause-offscreen', pauseOffscreenAnimations);
 idle(() => {
   safe('lanyard', () => initLanyardPhysics(state.profile.portfolioUrl));
   safe('id-quote', initIdQuote);
+  safe('portfolio-pdf', () => initPortfolioPdf({ getState: () => state, showToast }));
   whenNearViewport('#contact', initContactPenScene, '300px');
   safe('knowledge-graph', () => initKnowledgeGraph(state));
   idle(() => {
