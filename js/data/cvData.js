@@ -772,7 +772,7 @@ export const CV_DATA = {
           "sub": "Division VII Scientific Paper"
         }
       ],
-      "liveUrl": "",
+      "liveUrl": "https://trace-dashboard-phi.vercel.app/",
       "githubUrl": "https://github.com/Rizki0907/Trace",
       "docImage": "assets/uploads/b6395e8390dfd0d9.png",
       "infographicUrl": "",
@@ -2697,5 +2697,5 @@ export const CV_DATA = {
   ],
   "ui": {},
   "pageText": {},
-  "publishedAt": 1796806965320
+  "publishedAt": 1796807014527
 };
