@@ -2612,7 +2612,7 @@ export const CV_DATA = {
       "title": "Data Analyst Certification",
       "issuer": "Digital Talent Scholarship (Komdigi)",
       "animType": "engineering",
-      "docImage": ""
+      "docImage": "assets/uploads/6956fa0356a9b8db.png"
     },
     {
       "id": "cert_aws",
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796814746774
+  "publishedAt": 1796814837355
 };
