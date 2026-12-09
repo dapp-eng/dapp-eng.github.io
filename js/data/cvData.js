@@ -2510,7 +2510,7 @@ export const CV_DATA = {
       "year": "2026",
       "animType": "vision",
       "desc": "Reached the national final with TRACE revocable facial biometric templates.",
-      "docImage": ""
+      "docImage": "assets/uploads/a143d510e90cfef3.png"
     },
     {
       "id": "ach_unair",
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796817739774
+  "publishedAt": 1796817782787
 };
