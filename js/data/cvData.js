@@ -2531,15 +2531,6 @@ export const CV_DATA = {
       "docImage": "assets/uploads/1352b0ee2dcabf11.png"
     },
     {
-      "id": "ach_unair",
-      "title": "1st Place Kaggle Competition, Campus Data Week",
-      "issuer": "Universitas Airlangga",
-      "year": "2026",
-      "animType": "ml",
-      "desc": "Ranked first in seismic magnitude prediction (0.1837) and compiler classification (0.613).",
-      "docImage": "assets/uploads/cec61a8bb43ecf4f.png"
-    },
-    {
       "id": "ach_cssmora",
       "title": "2nd Place, CSSMORA ITS National Scientific Essay",
       "issuer": "Institut Teknologi Sepuluh Nopember",
@@ -2549,13 +2540,13 @@ export const CV_DATA = {
       "docImage": "assets/uploads/a8587fc9278cd963.png"
     },
     {
-      "id": "ach_blu",
-      "title": "Top 7 Finalist, MarkUp Mini Case x blu by BCA Digital",
-      "issuer": "BCA Digital",
+      "id": "ach_unair",
+      "title": "1st Place Kaggle Competition, Campus Data Week",
+      "issuer": "Universitas Airlangga",
       "year": "2026",
-      "animType": "bi",
-      "desc": "Proposed bluRadar community activation cutting projected cost per active user by 53%.",
-      "docImage": ""
+      "animType": "ml",
+      "desc": "Ranked first in seismic magnitude prediction (0.1837) and compiler classification (0.613).",
+      "docImage": "assets/uploads/cec61a8bb43ecf4f.png"
     },
     {
       "id": "ach_semar",
@@ -2565,6 +2556,15 @@ export const CV_DATA = {
       "animType": "bi",
       "desc": "Placed top 15 among 100+ entries with SiPangan rice surge early warning.",
       "docImage": "assets/uploads/6b8d517ccdae7ca0.png"
+    },
+    {
+      "id": "ach_blu",
+      "title": "Top 7 MarkUp Mini Case x blu by BCA Digital",
+      "issuer": "BCA Digital",
+      "year": "2026",
+      "animType": "bi",
+      "desc": "Proposed bluRadar community activation cutting projected cost per active user by 53%.",
+      "docImage": ""
     },
     {
       "id": "ach_disco",
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796818377067
+  "publishedAt": 1796818416137
 };
