@@ -1217,9 +1217,9 @@ export const CV_DATA = {
           "sub": "interactive salary estimator"
         }
       ],
-      "liveUrl": "https://rizki0907-job-market-intelligence---ml-proj-dashboardapp-rbjn6g.streamlit.app/~/+/?page=overview",
+      "liveUrl": "https://rizki0907-job-market-intelligence---ml-proj-dashboardapp-rbjn6g.streamlit.app/",
       "githubUrl": "",
-      "docImage": "",
+      "docImage": "assets/uploads/512ae678900d07cf.png",
       "infographicUrl": "",
       "pptUrl": "",
       "reportUrl": "",
@@ -2697,5 +2697,5 @@ export const CV_DATA = {
   ],
   "ui": {},
   "pageText": {},
-  "publishedAt": 1796807400682
+  "publishedAt": 1796807551247
 };
