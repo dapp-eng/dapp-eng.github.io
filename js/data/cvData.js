@@ -2546,7 +2546,7 @@ export const CV_DATA = {
       "year": "2026",
       "animType": "geo",
       "desc": "First place among 56 teams for GeoStunting 514 district risk modeling.",
-      "docImage": ""
+      "docImage": "assets/uploads/1352b0ee2dcabf11.png"
     },
     {
       "id": "ach_cssmora",
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796817882487
+  "publishedAt": 1796818028790
 };
