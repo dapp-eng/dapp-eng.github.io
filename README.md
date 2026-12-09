@@ -12,12 +12,6 @@ An interactive portfolio for a Data Science undergraduate and AI researcher at U
 
 The landing page is a 3D workbench built with Three.js. It shows a desk with a laptop, keyboard, and desk lamp, and it reacts to the visitor.
 
-- **Daylight that follows the clock.** The scene uses your local time to light the desk: sunrise gold in the morning, a warm clear noon, deep orange at sunset, and a moonlit night. Colour and sun direction blend smoothly between hours instead of jumping between presets.
-- **Time console.** Keys on the desk switch between morning, noon, sunset, and night manually, with a reset back to automatic.
-- **Pull switch.** Pull the cord to flip between light mode and dark mode with the desk lamp on.
-- **Orbit and explore.** Drag the scene to orbit the camera, hover the objects, and click them to jump to the matching section.
-- **Hero details.** Rotating role titles, floating metric chips (GPA, benchmark scores, models), and a navigation bar to every section.
-
 ## Sections
 
 | Section | What's inside |
@@ -36,7 +30,7 @@ Also included: a Data Science mini-games hub, a performance-aware "lite" mode fo
 
 ## Tech Stack
 
-- HTML, CSS, and vanilla JavaScript (ES modules), no build step
+- HTML, CSS, and vanilla JavaScript (ES modules)
 - Three.js for the workbench, effects, and contact scenes
 - Firebase Realtime Database for testimonial moderation
 - Formspree for the contact form
