@@ -1131,7 +1131,7 @@ export const CV_DATA = {
       ],
       "liveUrl": "",
       "githubUrl": "https://github.com/dapp-eng/talent-trackk",
-      "docImage": "",
+      "docImage": "assets/uploads/9c7b83950d4d6f09.png",
       "infographicUrl": "",
       "pptUrl": "",
       "reportUrl": "",
@@ -2697,5 +2697,5 @@ export const CV_DATA = {
   ],
   "ui": {},
   "pageText": {},
-  "publishedAt": 1796807231911
+  "publishedAt": 1796807400682
 };
