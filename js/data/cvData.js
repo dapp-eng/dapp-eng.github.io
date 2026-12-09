@@ -2582,7 +2582,7 @@ export const CV_DATA = {
       "year": "2025",
       "animType": "award",
       "desc": "Placed top 10 nationally in competitive mathematics problem solving.",
-      "docImage": ""
+      "docImage": "assets/uploads/957cfa815dd94708.png"
     }
   ],
   "certifications": [
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796817450645
+  "publishedAt": 1796817526887
 };
