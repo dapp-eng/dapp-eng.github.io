@@ -2093,7 +2093,7 @@ export const CV_DATA = {
       ],
       "liveUrl": "https://www.figma.com/proto/Aq5WkU2xcCRBCChOS0M8ti/TrashCycle?node-id=0-1&t=cTWujQYLejluYAnj-1",
       "githubUrl": "",
-      "docImage": "",
+      "docImage": "assets/uploads/af01cf8172b8c93a.png",
       "infographicUrl": "",
       "pptUrl": "",
       "reportUrl": "",
@@ -2697,5 +2697,5 @@ export const CV_DATA = {
   ],
   "ui": {},
   "pageText": {},
-  "publishedAt": 1796810067850
+  "publishedAt": 1796810148119
 };
