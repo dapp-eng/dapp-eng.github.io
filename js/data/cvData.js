@@ -2415,7 +2415,7 @@ export const CV_DATA = {
       "title": "National Finalist · GEMASTIK XIX",
       "subtitle": "TRACE revocable facial biometric templates reducing reidentification risk to 0.095%.",
       "animType": "vision",
-      "docImage": ""
+      "docImage": "assets/uploads/76f3980ca722e6be.jpg"
     },
     {
       "id": "clip_jalanlangit",
@@ -2819,5 +2819,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796818836065
+  "publishedAt": 1796818916129
 };
