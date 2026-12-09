@@ -2619,7 +2619,7 @@ export const CV_DATA = {
       "title": "AWS Knowledge: Cloud Essentials",
       "issuer": "Amazon Web Services (AWS)",
       "animType": "engineering",
-      "docImage": ""
+      "docImage": "assets/uploads/dc0ba78ec0329f01.jpg"
     }
   ],
   "publication": {
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796814837355
+  "publishedAt": 1796814963938
 };
