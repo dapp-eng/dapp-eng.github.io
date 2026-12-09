@@ -403,7 +403,7 @@ export const CV_DATA = {
       ],
       "liveUrl": "",
       "githubUrl": "https://github.com/Rizki0907/MUARA",
-      "docImage": "",
+      "docImage": "assets/uploads/c85fdd40663196e6.png",
       "infographicUrl": "",
       "pptUrl": "",
       "reportUrl": "",
@@ -2697,5 +2697,5 @@ export const CV_DATA = {
   ],
   "ui": {},
   "pageText": {},
-  "publishedAt": 1796804948454
+  "publishedAt": 1796806430945
 };
