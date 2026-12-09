@@ -2452,6 +2452,14 @@ export const CV_DATA = {
   ],
   "bts": [
     {
+      "id": "bts_kse",
+      "year": "'26",
+      "title": "2nd Place, CSSMORA ITS National Scientific Essay",
+      "subtitle": "RADENSA: Rainfall Dengue Spatiotemporal Forecasting System",
+      "animType": "ml",
+      "docImage": "assets/uploads/410bd41f0d7d57e1.jpg"
+    },
+    {
       "id": "bts_ikms",
       "year": "'26",
       "title": "Silver Medal · IKMS 2026",
@@ -2468,19 +2476,11 @@ export const CV_DATA = {
       "docImage": "assets/uploads/050c9a8c64bf68b5.jpg"
     },
     {
-      "id": "bts_kse",
-      "year": "'26",
-      "title": "2nd Place, CSSMORA ITS National Scientific Essay",
-      "subtitle": "RADENSA: Rainfall Dengue Spatiotemporal Forecasting System",
-      "animType": "ml",
-      "docImage": "assets/uploads/410bd41f0d7d57e1.jpg"
-    },
-    {
       "id": "bts_1796816160849",
       "year": "'26",
       "title": "National Finalist, GEMASTIK XIX Division VII",
-      "subtitle": "",
-      "animType": "award",
+      "subtitle": "Reached the national final with TRACE revocable facial biometric templates.",
+      "animType": "vision",
       "docImage": "assets/uploads/65fc3decaabf5ed4.jpg"
     }
   ],
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796816209110
+  "publishedAt": 1796816267112
 };
