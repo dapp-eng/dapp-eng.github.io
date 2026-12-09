@@ -2605,7 +2605,7 @@ export const CV_DATA = {
       "title": "Financial Literacy Certification",
       "issuer": "Dicoding Indonesia",
       "animType": "bi",
-      "docImage": ""
+      "docImage": "assets/uploads/d5e2186cdb9508f9.png"
     },
     {
       "id": "cert_komdigi",
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796814717837
+  "publishedAt": 1796814746774
 };
