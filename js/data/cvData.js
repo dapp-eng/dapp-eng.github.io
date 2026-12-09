@@ -1306,7 +1306,7 @@ export const CV_DATA = {
       ],
       "liveUrl": "https://rizki0907-project-pcd-dashboardapp-5e528e.streamlit.app/",
       "githubUrl": "",
-      "docImage": "",
+      "docImage": "assets/uploads/495eb38ae5097fb4.png",
       "infographicUrl": "",
       "pptUrl": "",
       "reportUrl": "",
@@ -2697,5 +2697,5 @@ export const CV_DATA = {
   ],
   "ui": {},
   "pageText": {},
-  "publishedAt": 1796807551247
+  "publishedAt": 1796807675828
 };
