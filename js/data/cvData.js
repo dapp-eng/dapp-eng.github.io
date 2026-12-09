@@ -2470,10 +2470,10 @@ export const CV_DATA = {
     {
       "id": "bts_unair",
       "year": "'26",
-      "title": "1st Place Kaggle · UNAIR",
-      "subtitle": "Double first place finish in seismic magnitude prediction and compiler classification.",
-      "animType": "ml",
-      "docImage": ""
+      "title": "Silver Medal · IKMS 2026",
+      "subtitle": "MUARA fuel stockout forecasting & tanker routing awarded a Silver Medal.",
+      "animType": "award",
+      "docImage": "assets/uploads/050c9a8c64bf68b5.jpg"
     },
     {
       "id": "bts_kse",
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796815456102
+  "publishedAt": 1796815530929
 };
