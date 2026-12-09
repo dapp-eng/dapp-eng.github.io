@@ -500,7 +500,7 @@ export const CV_DATA = {
       ],
       "liveUrl": "http://mbg-geostunting-system.netlify.app",
       "githubUrl": "",
-      "docImage": "",
+      "docImage": "assets/uploads/28f97302b28d534a.png",
       "infographicUrl": "",
       "pptUrl": "",
       "reportUrl": "",
@@ -2697,5 +2697,5 @@ export const CV_DATA = {
   ],
   "ui": {},
   "pageText": {},
-  "publishedAt": 1796806430945
+  "publishedAt": 1796806609633
 };
