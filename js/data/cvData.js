@@ -2423,7 +2423,7 @@ export const CV_DATA = {
       "title": "#1 Best Intern · Jalan Langit",
       "subtitle": "Ranked first overall and best in CRM division with final evaluation score 98.34/100.",
       "animType": "bi",
-      "docImage": ""
+      "docImage": "assets/uploads/dcbec451bca43537.jpg"
     },
     {
       "id": "clip_labbda",
@@ -2431,7 +2431,7 @@ export const CV_DATA = {
       "title": "AI Researcher · Lab Big Data",
       "subtitle": "Graph Neural Network coauthorship link prediction across five Indonesian universities.",
       "animType": "graph",
-      "docImage": ""
+      "docImage": "assets/uploads/464ab4a59b0f6917.jpg"
     }
   ],
   "bts": [
@@ -2819,5 +2819,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796818782014
+  "publishedAt": 1796818836065
 };
