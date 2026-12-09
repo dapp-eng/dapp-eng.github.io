@@ -2457,7 +2457,7 @@ export const CV_DATA = {
       "title": "Best Intern, 1st Overall & Best in CRM Division",
       "subtitle": "Achieved final evaluation score of 98.34 out of 100 across all divisions.",
       "animType": "award",
-      "docImage": "assets/uploads/dcbec451bca43537.jpg"
+      "docImage": "assets/uploads/e271cd4a44c809c8.jpg"
     },
     {
       "id": "bts_ikms",
@@ -2835,5 +2835,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796815628668
+  "publishedAt": 1796815838948
 };
