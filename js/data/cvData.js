@@ -774,7 +774,7 @@ export const CV_DATA = {
       ],
       "liveUrl": "",
       "githubUrl": "https://github.com/Rizki0907/Trace",
-      "docImage": "",
+      "docImage": "assets/uploads/b6395e8390dfd0d9.png",
       "infographicUrl": "",
       "pptUrl": "",
       "reportUrl": "",
@@ -2697,5 +2697,5 @@ export const CV_DATA = {
   ],
   "ui": {},
   "pageText": {},
-  "publishedAt": 1796806889893
+  "publishedAt": 1796806965320
 };
