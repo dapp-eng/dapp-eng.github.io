@@ -2312,7 +2312,7 @@ export const CV_DATA = {
         "90+ Interns",
         "1,500+ Check Ins"
       ],
-      "docImage": ""
+      "docImage": "assets/uploads/37b3261a7105b56e.png"
     },
     {
       "id": "exp_sf_group",
@@ -2851,5 +2851,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796902319335
+  "publishedAt": 1796902838493
 };
