@@ -2329,7 +2329,7 @@ export const CV_DATA = {
         "60+ Benchmarks",
         "Pricing"
       ],
-      "docImage": ""
+      "docImage": "assets/uploads/4783060658ebe719.png"
     },
     {
       "id": "exp_ta_dsa",
@@ -2859,5 +2859,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796903788531
+  "publishedAt": 1796910442110
 };
