@@ -1,9 +1,4 @@
-export function initKnowledgeGraph(state) {
-  const canvas = document.getElementById('kg-canvas');
-  const tooltip = document.getElementById('kg-tooltip');
-  if (!canvas) return;
-
-  const ctx = canvas.getContext('2d');
+export function createKnowledgeGraphData() {
   const colors = {
     skill: '#1d6fe8',
     project: '#38bdf8',
@@ -41,6 +36,17 @@ export function initKnowledgeGraph(state) {
     ['e_ta', 't_py'], ['e_ta', 't_sql'], ['p_talent', 't_sql'],
     ['p_tweet', 't_py'], ['p_radensa', 't_looker'], ['e_jl', 't_looker']
   ];
+
+  return { colors, nodes, links };
+}
+
+export function initKnowledgeGraph(state) {
+  const canvas = document.getElementById('kg-canvas');
+  const tooltip = document.getElementById('kg-tooltip');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  const { colors, nodes, links } = createKnowledgeGraphData();
 
   let activeFilter = 'all';
   let draggedNode = null;
