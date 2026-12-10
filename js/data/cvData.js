@@ -2470,7 +2470,7 @@ export const CV_DATA = {
     {
       "id": "bts_kse",
       "year": "'26",
-      "title": "2nd Place, CSSMORA ITS National Scientific Essay",
+      "title": "2nd Winner, CSSMORA ITS National Scientific Essay",
       "subtitle": "RADENSA: Rainfall Dengue Spatiotemporal Forecasting System",
       "animType": "ml",
       "docImage": "assets/uploads/410bd41f0d7d57e1.jpg"
@@ -2851,5 +2851,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796903490035
+  "publishedAt": 1796903531113
 };
