@@ -2539,7 +2539,7 @@ export const CV_DATA = {
     },
     {
       "id": "ach_kse",
-      "title": "1st Place, KSE Juara National Scientific Essay",
+      "title": "1st Winner, KSE Juara National Scientific Essay",
       "issuer": "KSE Universitas Sumatera Utara",
       "year": "2026",
       "animType": "geo",
@@ -2851,5 +2851,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796902970739
+  "publishedAt": 1796903453544
 };
