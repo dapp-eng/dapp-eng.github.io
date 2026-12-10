@@ -24,10 +24,10 @@ export const CV_DATA = {
     "photoAlt": "assets/images/profile2.webp",
     "formspreeId": "mzdajwaw",
     "firebaseBase": "https://dapp-project-id-default-rtdb.asia-southeast1.firebasedatabase.app",
-    "summaryEn": "Data Science and AI Researcher at the Big Data Analysis Laboratory, UNESA, with hands-on experience in data analytics, applied machine learning, predictive modeling, and Graph Neural Networks. Experienced in developing end-to-end data science solutions to support data-driven decision-making.",
-    "summaryId": "Data Science and AI Researcher di Laboratorium Big Data Analysis UNESA dengan pengalaman dalam data analytics, applied machine learning, predictive modeling, dan Graph Neural Networks. Berpengalaman dalam mengembangkan solusi data science secara end-to-end untuk mendukung data-driven decision-making.",
-    "aboutExtendedEn": "Awarded a Silver Medal at the Indonesia Knowledge Management Summit (IKMS) 2026 by PT Pertamina Patra Niaga, #1 Best Intern at Jalan Langit Foundation, and multiple awards in data science and scientific writing competitions. Also experienced as a Data Analyst, Product Research Specialist, and Teaching Assistant. Currently pursuing a Bachelor's degree in Data Science at Universitas Negeri Surabaya.",
-    "aboutExtendedId": "Meraih Silver Medal pada Indonesia Knowledge Management Summit (IKMS) 2026 yang diselenggarakan oleh PT Pertamina Patra Niaga, penghargaan #1 Best Intern di Jalan Langit Foundation, serta berbagai penghargaan dalam kompetisi data science dan karya tulis ilmiah. Memiliki pengalaman profesional sebagai Data Analyst, Product Research Specialist, dan Teaching Assistant. Saat ini sedang menempuh pendidikan S1 Sains Data di Universitas Negeri Surabaya.",
+    "summaryEn": "Data Science undergraduate at Universitas Negeri Surabaya with experience in applied machine learning, operational analytics, and research. Develops forecasting models to support planning and automates reporting so teams can track performance, spot emerging issues, and decide where to focus their efforts.",
+    "summaryId": "Mahasiswa S1 Sains Data Universitas Negeri Surabaya yang berpengalaman dalam machine learning terapan, analitik operasional, dan riset ilmiah. Mengembangkan model peramalan untuk mendukung perencanaan serta mengotomatiskan pelaporan agar tim dapat memantau kinerja secara presisi.",
+    "aboutExtendedEn": "In product research, combines customer feedback with competitor analysis to identify unmet needs and recommend product improvements. Draws on research and teaching experience to explain complex findings clearly to technical and nontechnical audiences. Won multiple national competitions in data science and scientific writing.",
+    "aboutExtendedId": "Dalam riset produk, memadukan umpan balik pelanggan dengan analisis kompetitor guna menemukan peluang peningkatan produk. Berbekal pengalaman riset serta asisten dosen untuk menjelaskan temuan kompleks secara jernih kepada audiens teknis maupun nonteknis, serta meraih berbagai juara nasional di bidang sains data dan karya tulis ilmiah.",
     "courses": [
       "Optimization Techniques",
       "Graph Data Science",
@@ -1395,10 +1395,10 @@ export const CV_DATA = {
           "sub": "among 100+ national entries"
         }
       ],
-      "liveUrl": "https://drive.google.com/file/d/1ay8Bj9geT10g7k73nN__FBNpzYgbmgw9/view?usp=sharing",
+      "liveUrl": "",
       "githubUrl": "",
       "docImage": "assets/uploads/d65f8a11f85bbd1b.png",
-      "infographicUrl": "",
+      "infographicUrl": "https://drive.google.com/file/d/1ay8Bj9geT10g7k73nN__FBNpzYgbmgw9/view?usp=sharing",
       "pptUrl": "",
       "reportUrl": "",
       "featured": false,
@@ -2851,5 +2851,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796860497478
+  "publishedAt": 1796869941835
 };
