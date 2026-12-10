@@ -2548,7 +2548,7 @@ export const CV_DATA = {
     },
     {
       "id": "ach_cssmora",
-      "title": "2nd Place, CSSMORA ITS National Scientific Essay",
+      "title": "2nd Winner, CSSMORA ITS National Scientific Essay",
       "issuer": "Institut Teknologi Sepuluh Nopember",
       "year": "2026",
       "animType": "ml",
@@ -2557,7 +2557,7 @@ export const CV_DATA = {
     },
     {
       "id": "ach_unair",
-      "title": "1st Place Kaggle Competition, Campus Data Week",
+      "title": "Semifinalist - 1st Place Kaggle Competition, Campus Data Week",
       "issuer": "Universitas Airlangga",
       "year": "2026",
       "animType": "ml",
@@ -2851,5 +2851,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796903453544
+  "publishedAt": 1796903490035
 };
