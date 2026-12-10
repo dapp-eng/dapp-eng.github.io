@@ -2261,7 +2261,7 @@ export const CV_DATA = {
         "60+ Students",
         "Code Review"
       ],
-      "docImage": ""
+      "docImage": "assets/uploads/c6aeba159d12df06.jpg"
     },
     {
       "id": "exp_ta_db",
@@ -2851,5 +2851,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796902233706
+  "publishedAt": 1796902255926
 };
