@@ -2278,7 +2278,7 @@ export const CV_DATA = {
         "90+ Submissions",
         "Database Labs"
       ],
-      "docImage": ""
+      "docImage": "assets/uploads/71b5f0dac369ef96.jpg"
     },
     {
       "id": "exp_jalan_langit",
@@ -2851,5 +2851,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796902255926
+  "publishedAt": 1796902293943
 };
