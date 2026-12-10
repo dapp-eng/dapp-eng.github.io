@@ -2380,7 +2380,7 @@ export const CV_DATA = {
         "150+ Participants",
         "Judging Rubric"
       ],
-      "docImage": ""
+      "docImage": "assets/uploads/aa412d3f86d8112c.jpg"
     },
     {
       "id": "exp_reloud",
@@ -2851,5 +2851,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796902925623
+  "publishedAt": 1796902970739
 };
