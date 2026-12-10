@@ -2295,7 +2295,7 @@ export const CV_DATA = {
         "Score 98.34/100",
         "CRM Funnel"
       ],
-      "docImage": ""
+      "docImage": "assets/uploads/1c934e952c51aa3a.jpg"
     },
     {
       "id": "exp_youthgrowth",
@@ -2851,5 +2851,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796902293943
+  "publishedAt": 1796902319335
 };
