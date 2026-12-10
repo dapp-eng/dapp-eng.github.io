@@ -2426,6 +2426,14 @@ export const CV_DATA = {
       "docImage": "assets/uploads/cd0ee8169ae8c7a6.jpg"
     },
     {
+      "id": "clip_1796903509804",
+      "year": "'26",
+      "title": "2nd Winner, CSSMORA ITS National Scientific Essay",
+      "subtitle": "Second nationally among 120 submissions for RADENSA dengue forecasting.",
+      "animType": "award",
+      "docImage": "assets/uploads/410bd41f0d7d57e1.jpg"
+    },
+    {
       "id": "clip_labbda",
       "year": "'26",
       "title": "AI Researcher · Lab Big Data",
@@ -2851,5 +2859,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796903531113
+  "publishedAt": 1796903575455
 };
