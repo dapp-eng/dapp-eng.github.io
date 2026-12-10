@@ -2244,7 +2244,7 @@ export const CV_DATA = {
         "Coauthorship",
         "5 Annual Folds"
       ],
-      "docImage": ""
+      "docImage": "assets/uploads/464ab4a59b0f6917.jpg"
     },
     {
       "id": "exp_ta_bp26",
@@ -2851,5 +2851,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796902137844
+  "publishedAt": 1796902233706
 };
