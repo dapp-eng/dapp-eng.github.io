@@ -2474,20 +2474,20 @@ export const CV_DATA = {
       "docImage": "assets/uploads/c6aeba159d12df06.jpg"
     },
     {
-      "id": "clip_1797165171153",
-      "year": "'26",
-      "title": "Poster Booth - IKMS 2026",
-      "subtitle": "MUARA fuel stockout forecasting & tanker routing awarded a Silver Medal.",
-      "animType": "award",
-      "docImage": "assets/uploads/050c9a8c64bf68b5.jpg"
-    },
-    {
       "id": "clip_1796818878660",
       "year": "'25",
       "title": "ACTION - Event Division Staff",
       "subtitle": "Event Division Staff of ACTION 2025: National Academic Competition of Data Science - HIMASADA UNESA",
       "animType": "award",
       "docImage": "assets/uploads/aa412d3f86d8112c.jpg"
+    },
+    {
+      "id": "clip_1797165171153",
+      "year": "'26",
+      "title": "Poster Booth - IKMS 2026",
+      "subtitle": "MUARA fuel stockout forecasting & tanker routing awarded a Silver Medal.",
+      "animType": "award",
+      "docImage": "assets/uploads/050c9a8c64bf68b5.jpg"
     }
   ],
   "bts": [
@@ -2875,5 +2875,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797165493903
+  "publishedAt": 1797165505967
 };
