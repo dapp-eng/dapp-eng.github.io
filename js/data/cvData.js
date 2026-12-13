@@ -195,7 +195,7 @@ export const CV_DATA = {
       "wide": false
     },
     {
-      "name": "SF Group Service Enterprise",
+      "name": "SF Group",
       "role": "Product Research Intern · Evaluated 60+ market products",
       "tags": [
         "Product Research"
@@ -2859,5 +2859,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797164615668
+  "publishedAt": 1797164692790
 };
