@@ -141,7 +141,7 @@ export const CV_DATA = {
       "logo": "assets/logos/lab-bigdata.png",
       "url": "https://www.linkedin.com/company/laboratorium-analisis-big-data-fmipa-unesa",
       "wide": true,
-      "wideFull": true
+      "wideFull": false
     },
     {
       "name": "Dicoding Indonesia",
@@ -2859,5 +2859,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797164809675
+  "publishedAt": 1797164819414
 };
