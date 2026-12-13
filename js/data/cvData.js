@@ -129,7 +129,7 @@ export const CV_DATA = {
         "Apr 2026 to Present"
       ],
       "logo": "assets/logos/lab-bigdata.png",
-      "url": "https://www.linkedin.com/in/daffaahmadpangreksa",
+      "url": "https://www.linkedin.com/company/laboratorium-analisis-big-data-fmipa-unesa",
       "wide": true,
       "wideFull": true
     },
@@ -2859,5 +2859,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797164498699
+  "publishedAt": 1797164543477
 };
