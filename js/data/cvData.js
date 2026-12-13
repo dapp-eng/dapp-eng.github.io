@@ -213,7 +213,7 @@ export const CV_DATA = {
       ],
       "logo": "assets/logos/unesa.webp",
       "url": "https://unesa.ac.id/",
-      "wide": false
+      "wide": true
     }
   ],
   "techMarqueeRow1": [
@@ -2859,5 +2859,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797164753841
+  "publishedAt": 1797164757169
 };
