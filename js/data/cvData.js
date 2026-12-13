@@ -165,16 +165,6 @@ export const CV_DATA = {
       "darkLogo": true
     },
     {
-      "name": "Universitas Negeri Surabaya",
-      "role": "B.Sc. Data Science (GPA 3.94) & Teaching Assistant across 4 courses",
-      "tags": [
-        "4 Courses TA"
-      ],
-      "logo": "assets/logos/unesa.webp",
-      "url": "https://unesa.ac.id/",
-      "wide": false
-    },
-    {
       "name": "Komdigi · Digital Talent Scholarship",
       "role": "Certified Data Analyst · Government Scholarship Track",
       "tags": [
@@ -182,6 +172,16 @@ export const CV_DATA = {
       ],
       "logo": "assets/logos/komdigi.png",
       "url": "https://digitalent.komdigi.go.id/",
+      "wide": false
+    },
+    {
+      "name": "Universitas Negeri Surabaya",
+      "role": "B.Sc. Data Science (GPA 3.94) & Teaching Assistant across 4 courses",
+      "tags": [
+        "4 Courses TA"
+      ],
+      "logo": "assets/logos/unesa.webp",
+      "url": "https://unesa.ac.id/",
       "wide": false
     },
     {
@@ -2859,5 +2859,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797164744907
+  "publishedAt": 1797164747820
 };
