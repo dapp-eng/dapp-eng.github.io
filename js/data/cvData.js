@@ -160,7 +160,7 @@ export const CV_DATA = {
         "CRM Analytics"
       ],
       "logo": "assets/logos/jalan-langit.webp",
-      "url": "https://www.linkedin.com/in/daffaahmadpangreksa",
+      "url": "https://www.jalanlangitfoundation.id/",
       "wide": false
     },
     {
@@ -2859,5 +2859,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1796910442110
+  "publishedAt": 1797164439036
 };
