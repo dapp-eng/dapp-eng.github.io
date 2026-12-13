@@ -150,7 +150,7 @@ export const CV_DATA = {
         "3 Certifications"
       ],
       "logo": "assets/logos/dicoding_icon.png",
-      "url": "https://www.linkedin.com/in/daffaahmadpangreksa",
+      "url": "https://www.dicoding.com/",
       "wide": false
     },
     {
@@ -2859,5 +2859,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797164543477
+  "publishedAt": 1797164568547
 };
