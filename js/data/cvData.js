@@ -140,7 +140,7 @@ export const CV_DATA = {
         "4 Courses TA"
       ],
       "logo": "assets/logos/unesa.webp",
-      "url": "https://www.linkedin.com/in/daffaahmadpangreksa",
+      "url": "https://unesa.ac.id/",
       "wide": false
     },
     {
@@ -2859,5 +2859,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797164439036
+  "publishedAt": 1797164498699
 };
