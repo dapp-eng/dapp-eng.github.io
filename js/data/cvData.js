@@ -170,7 +170,7 @@ export const CV_DATA = {
         "Growthernship Batch 2"
       ],
       "logo": "assets/logos/youthgrowth.png",
-      "url": "https://www.linkedin.com/in/daffaahmadpangreksa",
+      "url": "https://www.linkedin.com/company/youthgrowth",
       "wide": false,
       "darkLogo": true
     },
@@ -2859,5 +2859,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797164568547
+  "publishedAt": 1797164599607
 };
