@@ -212,7 +212,7 @@ export const CV_DATA = {
         "FMIPA UNESA"
       ],
       "logo": "assets/logos/himasada.webp",
-      "url": "https://www.linkedin.com/in/daffaahmadpangreksa",
+      "url": "https://hmpsainsdata.fmipa.unesa.ac.id/",
       "wide": true
     }
   ],
@@ -2859,5 +2859,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797164692790
+  "publishedAt": 1797164699865
 };
