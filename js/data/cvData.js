@@ -175,16 +175,6 @@ export const CV_DATA = {
       "wide": false
     },
     {
-      "name": "Universitas Negeri Surabaya",
-      "role": "B.Sc. Data Science (GPA 3.94) & Teaching Assistant across 4 courses",
-      "tags": [
-        "4 Courses TA"
-      ],
-      "logo": "assets/logos/unesa.webp",
-      "url": "https://unesa.ac.id/",
-      "wide": false
-    },
-    {
       "name": "Amazon Web Services (AWS)",
       "role": "AWS Knowledge: Cloud Essentials Credential",
       "tags": [
@@ -192,6 +182,16 @@ export const CV_DATA = {
       ],
       "logo": "assets/logos/aws.svg",
       "url": "https://aws.amazon.com/",
+      "wide": false
+    },
+    {
+      "name": "Universitas Negeri Surabaya",
+      "role": "B.Sc. Data Science (GPA 3.94) & Teaching Assistant across 4 courses",
+      "tags": [
+        "4 Courses TA"
+      ],
+      "logo": "assets/logos/unesa.webp",
+      "url": "https://unesa.ac.id/",
       "wide": false
     },
     {
@@ -2859,5 +2859,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797164747820
+  "publishedAt": 1797164750948
 };
