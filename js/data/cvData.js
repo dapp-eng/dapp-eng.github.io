@@ -121,6 +121,16 @@ export const CV_DATA = {
   ],
   "partners": [
     {
+      "name": "Universitas Negeri Surabaya",
+      "role": "B.Sc. Data Science (GPA 3.94) & Teaching Assistant across 4 courses",
+      "tags": [
+        "4 Courses TA"
+      ],
+      "logo": "assets/logos/unesa.webp",
+      "url": "https://unesa.ac.id/",
+      "wide": true
+    },
+    {
       "name": "Laboratorium Big Data Analysis, FMIPA UNESA",
       "role": "Data Science & AI Researcher · Graph Neural Networks",
       "tags": [
@@ -193,16 +203,6 @@ export const CV_DATA = {
       "logo": "assets/logos/sf-group.webp",
       "url": "https://www.linkedin.com/in/daffaahmadpangreksa",
       "wide": false
-    },
-    {
-      "name": "Universitas Negeri Surabaya",
-      "role": "B.Sc. Data Science (GPA 3.94) & Teaching Assistant across 4 courses",
-      "tags": [
-        "4 Courses TA"
-      ],
-      "logo": "assets/logos/unesa.webp",
-      "url": "https://unesa.ac.id/",
-      "wide": true
     },
     {
       "name": "HIMASADA UNESA",
@@ -2859,5 +2859,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797164799746
+  "publishedAt": 1797164809675
 };
