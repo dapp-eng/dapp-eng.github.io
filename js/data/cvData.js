@@ -2458,14 +2458,6 @@ export const CV_DATA = {
       "docImage": "assets/uploads/71b5f0dac369ef96.jpg"
     },
     {
-      "id": "clip_1797165171153",
-      "year": "'26",
-      "title": "Poster Booth - IKMS 2026",
-      "subtitle": "MUARA fuel stockout forecasting & tanker routing awarded a Silver Medal.",
-      "animType": "award",
-      "docImage": "assets/uploads/050c9a8c64bf68b5.jpg"
-    },
-    {
       "id": "clip_1796819205481",
       "year": "'26",
       "title": "Teaching Assistant in DSA",
@@ -2480,6 +2472,14 @@ export const CV_DATA = {
       "subtitle": "Teach 60+ students across two sections to write and debug programs through eight practical sessions.",
       "animType": "award",
       "docImage": "assets/uploads/c6aeba159d12df06.jpg"
+    },
+    {
+      "id": "clip_1797165171153",
+      "year": "'26",
+      "title": "Poster Booth - IKMS 2026",
+      "subtitle": "MUARA fuel stockout forecasting & tanker routing awarded a Silver Medal.",
+      "animType": "award",
+      "docImage": "assets/uploads/050c9a8c64bf68b5.jpg"
     },
     {
       "id": "clip_1796818878660",
@@ -2875,5 +2875,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797165411528
+  "publishedAt": 1797165420949
 };
