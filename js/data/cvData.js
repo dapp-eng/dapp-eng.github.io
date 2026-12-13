@@ -185,16 +185,6 @@ export const CV_DATA = {
       "wide": false
     },
     {
-      "name": "Amazon Web Services (AWS)",
-      "role": "AWS Knowledge: Cloud Essentials Credential",
-      "tags": [
-        "Cloud Essentials"
-      ],
-      "logo": "assets/logos/aws.svg",
-      "url": "https://aws.amazon.com/",
-      "wide": false
-    },
-    {
       "name": "HIMASADA UNESA",
       "role": "ACTION 2025 Event Staff & Scientific Academic Department Staff",
       "tags": [
@@ -203,6 +193,16 @@ export const CV_DATA = {
       ],
       "logo": "assets/logos/himasada.webp",
       "url": "https://hmpsainsdata.fmipa.unesa.ac.id/",
+      "wide": false
+    },
+    {
+      "name": "Amazon Web Services (AWS)",
+      "role": "AWS Knowledge: Cloud Essentials Credential",
+      "tags": [
+        "Cloud Essentials"
+      ],
+      "logo": "assets/logos/aws.svg",
+      "url": "https://aws.amazon.com/",
       "wide": false
     },
     {
@@ -2859,5 +2859,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797164841751
+  "publishedAt": 1797164856427
 };
