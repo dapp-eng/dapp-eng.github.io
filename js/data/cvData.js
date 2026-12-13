@@ -164,6 +164,17 @@ export const CV_DATA = {
       "wide": false
     },
     {
+      "name": "HIMASADA UNESA",
+      "role": "ACTION 2025 Event Staff & Scientific Academic Department Staff",
+      "tags": [
+        "Student Association",
+        "FMIPA UNESA"
+      ],
+      "logo": "assets/logos/himasada.webp",
+      "url": "https://hmpsainsdata.fmipa.unesa.ac.id/",
+      "wide": false
+    },
+    {
       "name": "YouthGrowth Ventures",
       "role": "Data Analyst Intern · Automated 1,500+ intern check ins",
       "tags": [
@@ -182,17 +193,6 @@ export const CV_DATA = {
       ],
       "logo": "assets/logos/komdigi.png",
       "url": "https://digitalent.komdigi.go.id/",
-      "wide": false
-    },
-    {
-      "name": "HIMASADA UNESA",
-      "role": "ACTION 2025 Event Staff & Scientific Academic Department Staff",
-      "tags": [
-        "Student Association",
-        "FMIPA UNESA"
-      ],
-      "logo": "assets/logos/himasada.webp",
-      "url": "https://hmpsainsdata.fmipa.unesa.ac.id/",
       "wide": false
     },
     {
@@ -2859,5 +2859,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797164856427
+  "publishedAt": 1797164860108
 };
