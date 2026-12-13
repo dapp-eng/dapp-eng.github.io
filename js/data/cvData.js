@@ -2410,14 +2410,6 @@ export const CV_DATA = {
       "docImage": "assets/uploads/410bd41f0d7d57e1.jpg"
     },
     {
-      "id": "clip_1797165328735",
-      "year": "'26",
-      "title": "Silver Medal - IKMS 2026 - Team",
-      "subtitle": "MUARA fuel stockout forecasting & tanker routing awarded a Silver Medal.",
-      "animType": "award",
-      "docImage": ""
-    },
-    {
       "id": "clip_ikms",
       "year": "'26",
       "title": "Silver Medal · IKMS 2026",
@@ -2440,6 +2432,14 @@ export const CV_DATA = {
       "subtitle": "Ranked first overall and best in CRM division with final evaluation score 98.34/100.",
       "animType": "bi",
       "docImage": "assets/uploads/cd0ee8169ae8c7a6.jpg"
+    },
+    {
+      "id": "clip_1797165328735",
+      "year": "'26",
+      "title": "Silver Medal - IKMS 2026 - Team",
+      "subtitle": "MUARA fuel stockout forecasting & tanker routing awarded a Silver Medal.",
+      "animType": "award",
+      "docImage": ""
     },
     {
       "id": "clip_1797165171153",
@@ -2875,5 +2875,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797165361167
+  "publishedAt": 1797165371213
 };
