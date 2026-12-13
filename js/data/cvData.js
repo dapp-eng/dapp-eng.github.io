@@ -2442,14 +2442,6 @@ export const CV_DATA = {
       "docImage": "assets/uploads/e0d91c73dad4089f.jpg"
     },
     {
-      "id": "clip_1797165171153",
-      "year": "'26",
-      "title": "Poster Booth - IKMS 2026",
-      "subtitle": "MUARA fuel stockout forecasting & tanker routing awarded a Silver Medal.",
-      "animType": "award",
-      "docImage": "assets/uploads/050c9a8c64bf68b5.jpg"
-    },
-    {
       "id": "clip_labbda",
       "year": "'26",
       "title": "AI Researcher · Lab Big Data",
@@ -2464,6 +2456,14 @@ export const CV_DATA = {
       "subtitle": "Guide 31+ students through eight database labs, helping them write queries and troubleshoot results.",
       "animType": "award",
       "docImage": "assets/uploads/71b5f0dac369ef96.jpg"
+    },
+    {
+      "id": "clip_1797165171153",
+      "year": "'26",
+      "title": "Poster Booth - IKMS 2026",
+      "subtitle": "MUARA fuel stockout forecasting & tanker routing awarded a Silver Medal.",
+      "animType": "award",
+      "docImage": "assets/uploads/050c9a8c64bf68b5.jpg"
     },
     {
       "id": "clip_1796819205481",
@@ -2875,5 +2875,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797165399161
+  "publishedAt": 1797165411528
 };
