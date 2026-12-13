@@ -2402,6 +2402,14 @@ export const CV_DATA = {
   ],
   "clips": [
     {
+      "id": "clip_1796903509804",
+      "year": "'26",
+      "title": "2nd Winner, CSSMORA ITS National Scientific Essay",
+      "subtitle": "Second nationally among 120 submissions for RADENSA dengue forecasting.",
+      "animType": "award",
+      "docImage": "assets/uploads/410bd41f0d7d57e1.jpg"
+    },
+    {
       "id": "clip_ikms",
       "year": "'26",
       "title": "Silver Medal · IKMS 2026",
@@ -2424,14 +2432,6 @@ export const CV_DATA = {
       "subtitle": "Ranked first overall and best in CRM division with final evaluation score 98.34/100.",
       "animType": "bi",
       "docImage": "assets/uploads/cd0ee8169ae8c7a6.jpg"
-    },
-    {
-      "id": "clip_1796903509804",
-      "year": "'26",
-      "title": "2nd Winner, CSSMORA ITS National Scientific Essay",
-      "subtitle": "Second nationally among 120 submissions for RADENSA dengue forecasting.",
-      "animType": "award",
-      "docImage": "assets/uploads/410bd41f0d7d57e1.jpg"
     },
     {
       "id": "clip_1797165171153",
@@ -2867,5 +2867,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797165259260
+  "publishedAt": 1797165276377
 };
