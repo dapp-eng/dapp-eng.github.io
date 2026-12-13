@@ -144,16 +144,6 @@ export const CV_DATA = {
       "wide": false
     },
     {
-      "name": "Universitas Negeri Surabaya",
-      "role": "B.Sc. Data Science (GPA 3.94) & Teaching Assistant across 4 courses",
-      "tags": [
-        "4 Courses TA"
-      ],
-      "logo": "assets/logos/unesa.webp",
-      "url": "https://unesa.ac.id/",
-      "wide": false
-    },
-    {
       "name": "Jalan Langit Foundation",
       "role": "#1 Best Intern Overall & Best CRM Division (Score 98.34/100)",
       "tags": [
@@ -161,6 +151,16 @@ export const CV_DATA = {
       ],
       "logo": "assets/logos/jalan-langit.webp",
       "url": "https://www.jalanlangitfoundation.id/",
+      "wide": false
+    },
+    {
+      "name": "Universitas Negeri Surabaya",
+      "role": "B.Sc. Data Science (GPA 3.94) & Teaching Assistant across 4 courses",
+      "tags": [
+        "4 Courses TA"
+      ],
+      "logo": "assets/logos/unesa.webp",
+      "url": "https://unesa.ac.id/",
       "wide": false
     },
     {
@@ -2859,5 +2859,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797164738495
+  "publishedAt": 1797164741665
 };
