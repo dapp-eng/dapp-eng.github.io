@@ -154,16 +154,6 @@ export const CV_DATA = {
       "wide": false
     },
     {
-      "name": "Universitas Negeri Surabaya",
-      "role": "B.Sc. Data Science (GPA 3.94) & Teaching Assistant across 4 courses",
-      "tags": [
-        "4 Courses TA"
-      ],
-      "logo": "assets/logos/unesa.webp",
-      "url": "https://unesa.ac.id/",
-      "wide": false
-    },
-    {
       "name": "YouthGrowth Ventures",
       "role": "Data Analyst Intern · Automated 1,500+ intern check ins",
       "tags": [
@@ -173,6 +163,16 @@ export const CV_DATA = {
       "url": "https://www.linkedin.com/company/youthgrowth",
       "wide": false,
       "darkLogo": true
+    },
+    {
+      "name": "Universitas Negeri Surabaya",
+      "role": "B.Sc. Data Science (GPA 3.94) & Teaching Assistant across 4 courses",
+      "tags": [
+        "4 Courses TA"
+      ],
+      "logo": "assets/logos/unesa.webp",
+      "url": "https://unesa.ac.id/",
+      "wide": false
     },
     {
       "name": "Komdigi · Digital Talent Scholarship",
@@ -2859,5 +2859,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797164741665
+  "publishedAt": 1797164744907
 };
