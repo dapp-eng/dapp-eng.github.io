@@ -2402,20 +2402,20 @@ export const CV_DATA = {
   ],
   "clips": [
     {
-      "id": "clip_1796903509804",
-      "year": "'26",
-      "title": "2nd Winner, CSSMORA ITS National Scientific Essay",
-      "subtitle": "Second nationally among 120 submissions for RADENSA dengue forecasting.",
-      "animType": "award",
-      "docImage": "assets/uploads/410bd41f0d7d57e1.jpg"
-    },
-    {
       "id": "clip_ikms",
       "year": "'26",
       "title": "Silver Medal · IKMS 2026",
       "subtitle": "MUARA fuel stockout forecasting & tanker routing awarded a Silver Medal.",
       "animType": "award",
       "docImage": "assets/uploads/8dd9df86a9cc265f.jpg"
+    },
+    {
+      "id": "clip_1796903509804",
+      "year": "'26",
+      "title": "2nd Winner, CSSMORA ITS National Scientific Essay",
+      "subtitle": "Second nationally among 120 submissions for RADENSA dengue forecasting.",
+      "animType": "award",
+      "docImage": "assets/uploads/410bd41f0d7d57e1.jpg"
     },
     {
       "id": "clip_gemastik",
@@ -2875,5 +2875,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797165444206
+  "publishedAt": 1797165483121
 };
