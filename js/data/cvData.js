@@ -195,16 +195,6 @@ export const CV_DATA = {
       "wide": false
     },
     {
-      "name": "SF Group",
-      "role": "Product Research Intern · Evaluated 60+ market products",
-      "tags": [
-        "Product Research"
-      ],
-      "logo": "assets/logos/sf-group.webp",
-      "url": "https://www.linkedin.com/in/daffaahmadpangreksa",
-      "wide": false
-    },
-    {
       "name": "HIMASADA UNESA",
       "role": "ACTION 2025 Event Staff & Scientific Academic Department Staff",
       "tags": [
@@ -213,6 +203,16 @@ export const CV_DATA = {
       ],
       "logo": "assets/logos/himasada.webp",
       "url": "https://hmpsainsdata.fmipa.unesa.ac.id/",
+      "wide": false
+    },
+    {
+      "name": "SF Group",
+      "role": "Product Research Intern · Evaluated 60+ market products",
+      "tags": [
+        "Product Research"
+      ],
+      "logo": "assets/logos/sf-group.webp",
+      "url": "https://www.linkedin.com/in/daffaahmadpangreksa",
       "wide": false
     }
   ],
@@ -2859,5 +2859,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797164831586
+  "publishedAt": 1797164841751
 };
