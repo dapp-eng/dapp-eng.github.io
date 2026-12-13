@@ -203,7 +203,7 @@ export const CV_DATA = {
       ],
       "logo": "assets/logos/himasada.webp",
       "url": "https://hmpsainsdata.fmipa.unesa.ac.id/",
-      "wide": true
+      "wide": false
     },
     {
       "name": "Universitas Negeri Surabaya",
@@ -2859,5 +2859,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797164760421
+  "publishedAt": 1797164764162
 };
