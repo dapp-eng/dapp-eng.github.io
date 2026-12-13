@@ -2418,14 +2418,6 @@ export const CV_DATA = {
       "docImage": "assets/uploads/76f3980ca722e6be.jpg"
     },
     {
-      "id": "clip_1797165171153",
-      "year": "'26",
-      "title": "IKMS 2026",
-      "subtitle": "MUARA fuel stockout forecasting & tanker routing awarded a Silver Medal.",
-      "animType": "award",
-      "docImage": "assets/uploads/050c9a8c64bf68b5.jpg"
-    },
-    {
       "id": "clip_jalanlangit",
       "year": "'26",
       "title": "#1 Best Intern · Jalan Langit",
@@ -2440,6 +2432,14 @@ export const CV_DATA = {
       "subtitle": "Second nationally among 120 submissions for RADENSA dengue forecasting.",
       "animType": "award",
       "docImage": "assets/uploads/410bd41f0d7d57e1.jpg"
+    },
+    {
+      "id": "clip_1797165171153",
+      "year": "'26",
+      "title": "IKMS 2026",
+      "subtitle": "MUARA fuel stockout forecasting & tanker routing awarded a Silver Medal.",
+      "animType": "award",
+      "docImage": "assets/uploads/050c9a8c64bf68b5.jpg"
     },
     {
       "id": "clip_labbda",
@@ -2867,5 +2867,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797165244923
+  "publishedAt": 1797165252355
 };
