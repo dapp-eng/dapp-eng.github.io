@@ -2884,5 +2884,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797290690228
+  "publishedAt": 1797290696312
 };
