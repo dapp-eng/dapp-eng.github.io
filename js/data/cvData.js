@@ -2526,15 +2526,6 @@ export const CV_DATA = {
   ],
   "achievements": [
     {
-      "id": "achi_1797290628220",
-      "title": "Best Intern, 1st Overall & Best in CRM Division",
-      "issuer": "Jalan Langit Foundation",
-      "year": "2026",
-      "animType": "award",
-      "desc": "Achieved final evaluation score of 98.34 out of 100 across all divisions.",
-      "docImage": "assets/uploads/5337f5d2665bf44c.png"
-    },
-    {
       "id": "ach_ikms",
       "title": "Silver Medal, 3rd Indonesia Knowledge Management Summit",
       "issuer": "PT Pertamina Patra Niaga",
@@ -2551,6 +2542,15 @@ export const CV_DATA = {
       "animType": "geo",
       "desc": "Built POSEIDON satellite radar prioritization across 184,000+ detections.",
       "docImage": "assets/uploads/8c87b872365ee334.png"
+    },
+    {
+      "id": "achi_1797290628220",
+      "title": "Best Intern, 1st Overall & Best in CRM Division",
+      "issuer": "Jalan Langit Foundation",
+      "year": "2026",
+      "animType": "award",
+      "desc": "Achieved final evaluation score of 98.34 out of 100 across all divisions.",
+      "docImage": "assets/uploads/5337f5d2665bf44c.png"
     },
     {
       "id": "ach_gemastik",
@@ -2884,5 +2884,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797290670137
+  "publishedAt": 1797290677086
 };
