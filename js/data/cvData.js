@@ -2544,15 +2544,6 @@ export const CV_DATA = {
       "docImage": "assets/uploads/8c87b872365ee334.png"
     },
     {
-      "id": "achi_1797290628220",
-      "title": "Best Intern, 1st Overall & Best in CRM Division",
-      "issuer": "Jalan Langit Foundation",
-      "year": "2026",
-      "animType": "award",
-      "desc": "Achieved final evaluation score of 98.34 out of 100 across all divisions.",
-      "docImage": "assets/uploads/5337f5d2665bf44c.png"
-    },
-    {
       "id": "ach_gemastik",
       "title": "National Finalist, GEMASTIK XIX Division VII",
       "issuer": "Scientific Paper Division",
@@ -2569,6 +2560,15 @@ export const CV_DATA = {
       "animType": "award",
       "desc": "Achieved final evaluation score of 98.34 out of 100 across all divisions.",
       "docImage": "assets/uploads/da688efcc690ecfb.png"
+    },
+    {
+      "id": "achi_1797290628220",
+      "title": "Best Intern, 1st Overall & Best in CRM Division",
+      "issuer": "Jalan Langit Foundation",
+      "year": "2026",
+      "animType": "award",
+      "desc": "Achieved final evaluation score of 98.34 out of 100 across all divisions.",
+      "docImage": "assets/uploads/5337f5d2665bf44c.png"
     },
     {
       "id": "ach_kse",
@@ -2884,5 +2884,5 @@ export const CV_DATA = {
     "miniGamesBtn": "Mini Games"
   },
   "pageText": {},
-  "publishedAt": 1797290677086
+  "publishedAt": 1797290683255
 };
